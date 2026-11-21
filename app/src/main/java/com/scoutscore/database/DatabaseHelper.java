@@ -9,7 +9,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     // ---------- Informations générales ----------
     public static final String DB_NAME = "scoutscore.db";
     // À augmenter (2, 3...) à chaque modification du schéma, après accord du binôme
-    public static final int DB_VERSION = 1;
+    public static final int DB_VERSION = 2;
 
     // ---------- Noms des tables (utilisés par les repositories) ----------
     public static final String TABLE_TROOPS = "TROOPS";
@@ -297,6 +297,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL(CREATE_INDEX_SUBMISSIONS_TROOP);
         db.execSQL(CREATE_INDEX_SUBMISSIONS_COMPETITION);
         db.execSQL(CREATE_INDEX_NOTIFICATIONS_USER);
+        DemoDataSeeder.seed(db);
     }
 
     // Appelée quand DB_VERSION augmente.

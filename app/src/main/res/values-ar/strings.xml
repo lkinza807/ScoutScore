@@ -106,4 +106,13 @@
 
     <string name="action_logout">تسجيل الخروج</string>
     <string name="error_access_denied">تم رفض الوصول: هذه الشاشة مخصصة لدور آخر.</string>
+    <!-- ===== T1 : connexion ===== -->
+    <string name="login_tagline">المسابقات الكشفية الجهوية</string>
+    <string name="login_email_hint">البريد الإلكتروني</string>
+    <string name="login_password_hint">كلمة المرور</string>
+    <string name="login_show_password">إظهار كلمة المرور</string>
+    <string name="login_button">تسجيل الدخول</string>
+    <string name="login_error_empty">يرجى إدخال البريد الإلكتروني وكلمة المرور.</string>
+    <string name="login_error_invalid">البريد الإلكتروني أو كلمة المرور غير صحيحة، أو الحساب معطّل.</string>
+    <string name="login_demo_title">حسابات تجريبية</string>
 </resources>

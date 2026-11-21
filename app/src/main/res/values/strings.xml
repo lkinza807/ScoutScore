@@ -109,4 +109,14 @@
 
     <string name="action_logout">Se déconnecter</string>
     <string name="error_access_denied">Accès refusé : cet écran est réservé à un autre rôle.</string>
+    <!-- ===== T1 : connexion ===== -->
+    <string name="login_tagline">Compétitions scoutes régionales</string>
+    <string name="login_email_hint">Adresse e-mail</string>
+    <string name="login_password_hint">Mot de passe</string>
+    <string name="login_show_password">Afficher le mot de passe</string>
+    <string name="login_button">Se connecter</string>
+    <string name="login_error_empty">Veuillez saisir votre e-mail et votre mot de passe.</string>
+    <string name="login_error_invalid">E-mail ou mot de passe incorrect, ou compte désactivé.</string>
+    <string name="login_demo_title">Comptes de démonstration</string>
+    <string name="login_demo_accounts" translatable="false">commission@scoutscore.tn / Commission2026\ntroupe1@scoutscore.tn / Troupe2026\ntroupe2@scoutscore.tn / Troupe2026\ntroupe3@scoutscore.tn / Troupe2026</string>
 </resources>

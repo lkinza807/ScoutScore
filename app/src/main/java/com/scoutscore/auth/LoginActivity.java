@@ -1,15 +1,31 @@
 package com.scoutscore.auth;
 
+import android.graphics.Typeface;
 import android.os.Bundle;
+import android.text.method.HideReturnsTransformationMethod;
+import android.text.method.PasswordTransformationMethod;
+import android.view.View;
+import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.TextView;
+
+import androidx.core.content.ContextCompat;
 
 import com.scoutscore.R;
 import com.scoutscore.models.User;
+import com.scoutscore.repositories.UserRepository;
 import com.scoutscore.utils.BaseActivity;
-import com.scoutscore.utils.Constants;
 import com.scoutscore.utils.LocaleHelper;
 
 public class LoginActivity extends BaseActivity {
+
+    private EditText etEmail;
+    private EditText etPassword;
+    private TextView tvError;
+    private TextView tvLangFr;
+    private TextView tvLangAr;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,32 +39,79 @@ public class LoginActivity extends BaseActivity {
 
         setContentView(R.layout.activity_login);
 
-        Button btnFrench = findViewById(R.id.btnFrench);
-        Button btnArabic = findViewById(R.id.btnArabic);
-        Button btnTestTroop = findViewById(R.id.btnTestTroop);
-        Button btnTestCommission = findViewById(R.id.btnTestCommission);
+        etEmail = findViewById(R.id.etEmail);
+        etPassword = findViewById(R.id.etPassword);
+        tvError = findViewById(R.id.tvError);
+        tvLangFr = findViewById(R.id.tvLangFr);
+        tvLangAr = findViewById(R.id.tvLangAr);
+        CheckBox cbShowPassword = findViewById(R.id.cbShowPassword);
+        Button btnLogin = findViewById(R.id.btnLogin);
 
-        btnFrench.setOnClickListener(v -> changeLanguage(LocaleHelper.LANG_FRENCH));
-        btnArabic.setOnClickListener(v -> changeLanguage(LocaleHelper.LANG_ARABIC));
+        setupLanguageSelector();
 
-        btnTestTroop.setOnClickListener(v -> loginAsTest(Constants.ROLE_TROOP));
-        btnTestCommission.setOnClickListener(v -> loginAsTest(Constants.ROLE_COMMISSION));
+        cbShowPassword.setOnCheckedChangeListener((button, checked) -> showPassword(checked));
+        btnLogin.setOnClickListener(v -> attemptLogin());
+
+        // La touche "OK" du clavier lance aussi la connexion
+        etPassword.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                attemptLogin();
+                return true;
+            }
+            return false;
+        });
     }
 
-    // PROVISOIRE : simule une connexion sans base de données ni mot de passe.
-    // Sera remplacée en Phase 2 par une vérification réelle (UserRepository + PasswordHasher).
-    private void loginAsTest(String role) {
-        User user = new User();
-        user.setId(1);
-        user.setEmail("test@scoutscore.tn");
-        user.setRole(role);
-        user.setActive(true);
-        if (Constants.ROLE_TROOP.equals(role)) {
-            user.setTroopId(1);   // identifiant fictif : aucune requête ne l'utilise encore
+    private void attemptLogin() {
+
+        tvError.setVisibility(View.GONE);
+
+        String email = etEmail.getText().toString().trim();
+        String password = etPassword.getText().toString();
+
+        if (email.isEmpty() || password.isEmpty()) {
+            showError(R.string.login_error_empty);
+            return;
+        }
+
+        User user = new UserRepository(this).authenticate(email, password);
+        if (user == null) {
+            showError(R.string.login_error_invalid);
+            return;
         }
 
         SessionManager.saveSession(this, user);
-        AuthNavigator.goToHome(this, role);
+        AuthNavigator.goToHome(this, user.getRole());
+    }
+
+    private void showError(int messageRes) {
+        tvError.setText(messageRes);
+        tvError.setVisibility(View.VISIBLE);
+    }
+
+    private void showPassword(boolean show) {
+        etPassword.setTransformationMethod(show
+                ? HideReturnsTransformationMethod.getInstance()
+                : PasswordTransformationMethod.getInstance());
+        etPassword.setSelection(etPassword.getText().length());   // garde le curseur à la fin
+    }
+
+    // ---------- Sélecteur de langue ----------
+
+    private void setupLanguageSelector() {
+        boolean arabic = LocaleHelper.isArabic(this);
+        styleLanguageLabel(tvLangFr, !arabic);
+        styleLanguageLabel(tvLangAr, arabic);
+
+        tvLangFr.setOnClickListener(v -> changeLanguage(LocaleHelper.LANG_FRENCH));
+        tvLangAr.setOnClickListener(v -> changeLanguage(LocaleHelper.LANG_ARABIC));
+    }
+
+    // La langue active apparaît en gras et en rouge
+    private void styleLanguageLabel(TextView label, boolean active) {
+        label.setTypeface(null, active ? Typeface.BOLD : Typeface.NORMAL);
+        label.setTextColor(ContextCompat.getColor(this,
+                active ? R.color.scout_red : R.color.text_secondary));
     }
 
     private void changeLanguage(String language) {

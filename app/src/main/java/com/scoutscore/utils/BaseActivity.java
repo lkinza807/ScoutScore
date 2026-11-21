@@ -1,6 +1,8 @@
 package com.scoutscore.utils;
 
 import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -14,6 +16,17 @@ public abstract class BaseActivity extends AppCompatActivity {
     protected void attachBaseContext(Context newBase) {
         languageAtCreation = LocaleHelper.getSavedLanguage(newBase);
         super.attachBaseContext(LocaleHelper.applyLocale(newBase));
+    }
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // Impose le sens de lecture selon la langue choisie dans l'application,
+        // quel que soit le réglage du téléphone
+        int direction = LocaleHelper.isArabic(this)
+                ? View.LAYOUT_DIRECTION_RTL
+                : View.LAYOUT_DIRECTION_LTR;
+        getWindow().getDecorView().setLayoutDirection(direction);
     }
 
     @Override
