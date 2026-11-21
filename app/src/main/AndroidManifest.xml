@@ -39,6 +39,13 @@
         <activity
             android:name=".commission.CommissionDashboardActivity"
             android:exported="false" />
+        <activity
+            android:name=".troop.TroopActivityDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".troop.TroopSubmissionFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
     </application>
 

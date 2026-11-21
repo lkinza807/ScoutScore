@@ -8,20 +8,34 @@
 
     <include layout="@layout/include_screen_header" />
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:background="@color/background"
-        android:orientation="vertical"
-        android:padding="@dimen/spacing_medium">
+        android:fillViewport="true">
 
-        <TextView
-            style="@style/ScoutText.Body"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/troop_submissions_placeholder" />
-    </LinearLayout>
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_medium">
+
+            <TextView
+                android:id="@+id/tvEmpty"
+                style="@style/ScoutText.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/troop_submissions_empty"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/llList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
 
     <include layout="@layout/include_troop_bottom_nav" />
 </LinearLayout>

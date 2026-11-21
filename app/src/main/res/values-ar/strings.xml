@@ -150,4 +150,48 @@
     <string name="troop_profile_contact">الاتصال</string>
     <string name="troop_profile_account">الحساب المتصل</string>
     <string name="troop_profile_language">اللغة</string>
+
+    <!-- ===== T3 : détail d'activité et soumission ===== -->
+    <string name="troop_detail_title">تفاصيل النشاط</string>
+    <string name="troop_detail_description">الوصف</string>
+    <string name="troop_detail_criteria">معايير التقييم</string>
+    <string name="criterion_scale_format">جيد: %1$s · متوسط: %2$s · ضعيف: %3$s</string>
+    <string name="troop_detail_action_start">بدء الإيداع</string>
+    <string name="troop_detail_action_continue">متابعة المسودة</string>
+    <string name="troop_detail_action_revise">تعديل وإعادة الإرسال</string>
+    <string name="troop_detail_action_view">عرض إيداعي</string>
+    <string name="troop_detail_unavailable">هذا النشاط غير متاح.</string>
+
+    <string name="troop_form_title">الإيداع</string>
+    <string name="troop_form_description_label">وصف الإنجاز</string>
+    <string name="troop_form_description_hint">صِف ما أنجزته الفرقة</string>
+    <string name="troop_form_date_label">تاريخ الإنجاز</string>
+    <string name="troop_form_date_hint">اختر تاريخًا</string>
+    <string name="troop_form_objectives_label">الأهداف المحققة (نشاط إضافي)</string>
+    <string name="troop_form_objectives_hint">اذكر الأهداف المحققة</string>
+    <string name="troop_form_evidence_label">الوثائق الداعمة</string>
+    <string name="troop_form_add_photo">إضافة صورة</string>
+    <string name="troop_form_add_document">إضافة وثيقة (PDF)</string>
+    <string name="troop_form_no_evidence">لا توجد مرفقات.</string>
+    <string name="troop_form_remove">إزالة</string>
+    <string name="troop_form_save_draft">حفظ المسودة</string>
+    <string name="troop_form_submit">إرسال إلى اللجنة</string>
+    <string name="troop_form_draft_saved">تم حفظ المسودة.</string>
+    <string name="troop_form_submitted">تم إرسال الإيداع إلى اللجنة.</string>
+    <string name="troop_form_comment_revision">تعديل مطلوب من اللجنة</string>
+    <string name="troop_form_comment_rejected">سبب الرفض</string>
+    <string name="troop_form_error_description">يرجى وصف الإنجاز.</string>
+    <string name="troop_form_error_date">يرجى اختيار تاريخ الإنجاز.</string>
+    <string name="troop_form_error_objectives">يرجى ذكر الأهداف المحققة.</string>
+    <string name="troop_form_error_evidence">أضف صورة أو وثيقة داعمة واحدة على الأقل.</string>
+    <string name="troop_form_error_save">تعذر الحفظ. يرجى المحاولة مرة أخرى.</string>
+    <string name="troop_form_error_submit">تعذر إرسال الإيداع.</string>
+    <string name="troop_form_error_file">تعذر استيراد هذا الملف. تأكد من أنه صالح وأن حجمه أقل من 10 ميغابايت.</string>
+    <string name="troop_form_confirm_title">إرسال الإيداع؟</string>
+    <string name="troop_form_confirm_message">بعد الإرسال، لن تتمكن من تعديله إلى أن ترد اللجنة.</string>
+    <string name="troop_form_notice_validated">تمت المصادقة على هذا الإيداع ولا يمكن تعديله.</string>
+    <string name="troop_form_notice_rejected">تم رفض هذا الإيداع ولا يمكن تعديله.</string>
+    <string name="troop_form_notice_processing">هذا الإيداع قيد المعالجة من طرف اللجنة.</string>
+    <string name="troop_form_notice_closed">الإيداعات مغلقة في هذه المسابقة.</string>
+    <string name="troop_submissions_empty">لا توجد إيداعات حاليًا. اختر نشاطًا للبدء.</string>
 </resources>

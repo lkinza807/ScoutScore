@@ -1,5 +1,6 @@
 package com.scoutscore.repositories;
 
+import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.DatabaseUtils;
@@ -9,6 +10,8 @@ import com.scoutscore.database.DatabaseHelper;
 import com.scoutscore.models.Submission;
 import com.scoutscore.models.SubmissionSummary;
 import com.scoutscore.utils.Constants;
+import com.scoutscore.utils.DateUtils;
+import com.scoutscore.utils.SubmissionStatusRules;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -17,11 +20,15 @@ import java.util.Map;
 
 public class SubmissionRepository {
 
+    private final Context context;
     private final DatabaseHelper dbHelper;
 
     public SubmissionRepository(Context context) {
+        this.context = context;
         this.dbHelper = DatabaseHelper.getInstance(context);
     }
+
+    // ===================== LECTURE =====================
 
     // Total des points VALIDÉS d'une troupe pour une compétition
     public double getValidatedTotal(int troopId, int competitionId) {
@@ -109,6 +116,76 @@ public class SubmissionRepository {
             }
         }
         return list;
+    }
+
+    // ===================== ÉCRITURE (côté troupe) =====================
+
+    // Crée un brouillon (id == 0) ou met à jour une soumission modifiable.
+    // Retourne l'id de la soumission, ou -1 si l'enregistrement est refusé.
+    public long save(Submission s, int troopId) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        ContentValues v = new ContentValues();
+        v.put("description", s.getDescription());
+        v.put("completionDate", s.getCompletionDate());
+        v.put("achievedObjectives", s.getAchievedObjectives());
+
+        if (s.getId() == 0) {
+            v.put("competitionId", s.getCompetitionId());
+            v.put("competitionActivityId", s.getCompetitionActivityId());
+            v.put("troopId", troopId);   // toujours celui de la session, jamais celui d'un Intent
+            v.put("status", Constants.STATUS_DRAFT);
+            return db.insertOrThrow(DatabaseHelper.TABLE_SUBMISSIONS, null, v);
+        }
+
+        // Mise à jour : seulement pour sa propre soumission, et si elle est modifiable
+        int rows = db.update(DatabaseHelper.TABLE_SUBMISSIONS, v,
+                "id = ? AND troopId = ? AND status IN (?, ?)",
+                new String[]{String.valueOf(s.getId()), String.valueOf(troopId),
+                        Constants.STATUS_DRAFT, Constants.STATUS_REVISION_REQUESTED});
+        return rows > 0 ? s.getId() : -1;
+    }
+
+    // Envoie la soumission à la commission : statut SUBMITTED + notification, en une transaction
+    public boolean submit(int submissionId, int troopId) {
+        Submission current = findForTroop(submissionId, troopId);
+        if (current == null
+                || !SubmissionStatusRules.canTransition(current.getStatus(), Constants.STATUS_SUBMITTED)) {
+            return false;
+        }
+
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        ContentValues v = new ContentValues();
+        v.put("status", Constants.STATUS_SUBMITTED);
+        v.put("submittedAt", DateUtils.now());
+        v.putNull("reviewComment");   // l'ancien commentaire de la commission n'a plus lieu d'être
+
+        boolean success = false;
+        db.beginTransaction();
+        try {
+            int rows = db.update(DatabaseHelper.TABLE_SUBMISSIONS, v, "id = ? AND troopId = ?",
+                    new String[]{String.valueOf(submissionId), String.valueOf(troopId)});
+            if (rows == 1) {
+                new NotificationRepository(context)
+                        .notifyCommission(Constants.NOTIF_SUBMISSION_RECEIVED, submissionId);
+                db.setTransactionSuccessful();
+                success = true;
+            }
+        } finally {
+            db.endTransaction();   // annule tout si setTransactionSuccessful n'a pas été appelé
+        }
+        return success;
+    }
+
+    // ===================== OUTILS =====================
+
+    private Submission findForTroop(int submissionId, int troopId) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor c = db.query(DatabaseHelper.TABLE_SUBMISSIONS, null,
+                "id = ? AND troopId = ?",
+                new String[]{String.valueOf(submissionId), String.valueOf(troopId)},
+                null, null, null)) {
+            return c.moveToFirst() ? fromCursor(c) : null;
+        }
     }
 
     private Submission fromCursor(Cursor c) {

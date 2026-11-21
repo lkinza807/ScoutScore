@@ -154,4 +154,48 @@
     <string name="troop_profile_contact">Contact</string>
     <string name="troop_profile_account">Compte connecté</string>
     <string name="troop_profile_language">Langue</string>
+
+    <!-- ===== T3 : détail d'activité et soumission ===== -->
+    <string name="troop_detail_title">Détail de l\'activité</string>
+    <string name="troop_detail_description">Description</string>
+    <string name="troop_detail_criteria">Critères d\'évaluation</string>
+    <string name="criterion_scale_format">Bien : %1$s · Moyen : %2$s · Médiocre : %3$s</string>
+    <string name="troop_detail_action_start">Commencer la soumission</string>
+    <string name="troop_detail_action_continue">Continuer le brouillon</string>
+    <string name="troop_detail_action_revise">Corriger et renvoyer</string>
+    <string name="troop_detail_action_view">Voir ma soumission</string>
+    <string name="troop_detail_unavailable">Cette activité n\'est pas disponible.</string>
+
+    <string name="troop_form_title">Soumission</string>
+    <string name="troop_form_description_label">Description de la réalisation</string>
+    <string name="troop_form_description_hint">Décrivez ce que la troupe a réalisé</string>
+    <string name="troop_form_date_label">Date de réalisation</string>
+    <string name="troop_form_date_hint">Choisir une date</string>
+    <string name="troop_form_objectives_label">Objectifs atteints (activité bonus)</string>
+    <string name="troop_form_objectives_hint">Listez les objectifs atteints</string>
+    <string name="troop_form_evidence_label">Pièces justificatives</string>
+    <string name="troop_form_add_photo">Ajouter une photo</string>
+    <string name="troop_form_add_document">Ajouter un document (PDF)</string>
+    <string name="troop_form_no_evidence">Aucune pièce jointe.</string>
+    <string name="troop_form_remove">Retirer</string>
+    <string name="troop_form_save_draft">Enregistrer le brouillon</string>
+    <string name="troop_form_submit">Envoyer à la commission</string>
+    <string name="troop_form_draft_saved">Brouillon enregistré.</string>
+    <string name="troop_form_submitted">Soumission envoyée à la commission.</string>
+    <string name="troop_form_comment_revision">Correction demandée par la commission</string>
+    <string name="troop_form_comment_rejected">Motif du rejet</string>
+    <string name="troop_form_error_description">Veuillez décrire la réalisation.</string>
+    <string name="troop_form_error_date">Veuillez choisir la date de réalisation.</string>
+    <string name="troop_form_error_objectives">Veuillez indiquer les objectifs atteints.</string>
+    <string name="troop_form_error_evidence">Ajoutez au moins une photo ou un document justificatif.</string>
+    <string name="troop_form_error_save">Impossible d\'enregistrer. Veuillez réessayer.</string>
+    <string name="troop_form_error_submit">Impossible d\'envoyer la soumission.</string>
+    <string name="troop_form_error_file">Impossible d\'importer ce fichier. Vérifiez qu\'il est valide et de moins de 10 Mo.</string>
+    <string name="troop_form_confirm_title">Envoyer la soumission ?</string>
+    <string name="troop_form_confirm_message">Une fois envoyée, vous ne pourrez plus la modifier tant que la commission n\'a pas répondu.</string>
+    <string name="troop_form_notice_validated">Cette soumission est validée : elle ne peut plus être modifiée.</string>
+    <string name="troop_form_notice_rejected">Cette soumission a été rejetée : elle ne peut plus être modifiée.</string>
+    <string name="troop_form_notice_processing">Cette soumission est en cours de traitement par la commission.</string>
+    <string name="troop_form_notice_closed">Les dépôts sont fermés pour cette compétition.</string>
+    <string name="troop_submissions_empty">Aucun dépôt pour le moment. Choisissez une activité pour commencer.</string>
 </resources>
