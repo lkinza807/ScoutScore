@@ -1,0 +1,109 @@
+<resources>
+    <string name="app_name">سكوت سكور</string>
+
+    <!-- ===== Écran de test de la langue (provisoire) ===== -->
+    <string name="lang_screen_title">اختيار اللغة</string>
+    <string name="lang_hello">مرحبًا بك في سكوت سكور!</string>
+    <string name="lang_direction_info">اتجاه الكتابة: من اليمين إلى اليسار (RTL)</string>
+
+    <!-- ===== Actions communes ===== -->
+    <string name="action_ok">موافق</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_confirm">تأكيد</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_back">رجوع</string>
+
+    <!-- ===== Rôles ===== -->
+    <string name="role_troop">مسؤول الفرقة</string>
+    <string name="role_commission">اللجنة الجهوية</string>
+
+    <!-- ===== Statuts des soumissions ===== -->
+    <string name="status_draft">مسودة</string>
+    <string name="status_submitted">تم الإرسال</string>
+    <string name="status_under_evaluation">قيد التقييم</string>
+    <string name="status_revision_requested">مطلوب تعديل</string>
+    <string name="status_validated">تمت المصادقة</string>
+    <string name="status_rejected">مرفوض</string>
+
+    <!-- ===== Types d'activité ===== -->
+    <string name="activity_type_mandatory">إجبارية</string>
+    <string name="activity_type_bonus">إضافية</string>
+
+    <!-- ===== Statuts d'une compétition ===== -->
+    <string name="competition_status_inactive">غير نشطة</string>
+    <string name="competition_status_active">جارية</string>
+    <string name="competition_status_finalized">منتهية</string>
+
+    <!-- ===== Visibilité d'une activité dans une compétition ===== -->
+    <string name="comp_activity_active">ظاهرة</string>
+    <string name="comp_activity_inactive">مخفية</string>
+
+    <!-- ===== Niveaux d'évaluation ===== -->
+    <string name="level_bien">جيد</string>
+    <string name="level_moyen">متوسط</string>
+    <string name="level_mediocre">ضعيف</string>
+    <string name="level_manual">يدوي</string>
+
+    <!-- ===== Types de fichiers justificatifs ===== -->
+    <string name="file_type_photo">صورة</string>
+    <string name="file_type_document">وثيقة</string>
+
+    <!-- ===== Notifications (%1$s = titre de l'activité ou de la compétition) ===== -->
+    <string name="notif_submission_received_title">إيداع جديد</string>
+    <string name="notif_submission_received_message">تم إرسال إيداع للنشاط «%1$s».</string>
+
+    <string name="notif_under_evaluation_title">الإيداع قيد التقييم</string>
+    <string name="notif_under_evaluation_message">إيداعكم الخاص بالنشاط «%1$s» قيد التقييم.</string>
+
+    <string name="notif_revision_requested_title">مطلوب تعديل</string>
+    <string name="notif_revision_requested_message">تطلب اللجنة إجراء تعديلات على النشاط «%1$s».</string>
+
+    <string name="notif_submission_validated_title">تمت المصادقة على الإيداع</string>
+    <string name="notif_submission_validated_message">تمت المصادقة على إيداعكم الخاص بالنشاط «%1$s».</string>
+
+    <string name="notif_submission_rejected_title">تم رفض الإيداع</string>
+    <string name="notif_submission_rejected_message">تم رفض إيداعكم الخاص بالنشاط «%1$s».</string>
+
+    <string name="notif_ranking_published_title">تم نشر الترتيب</string>
+    <string name="notif_ranking_published_message">الترتيب النهائي لـ «%1$s» متاح الآن.</string>
+
+    <!-- ===== Messages et boîtes de dialogue communs ===== -->
+    <string name="dialog_confirm_title">تأكيد</string>
+    <string name="error_generic">حدث خطأ. يرجى المحاولة مرة أخرى.</string>
+    <string name="error_field_required">هذا الحقل إجباري.</string>
+    <string name="empty_no_data">لا توجد بيانات للعرض.</string>
+
+    <!-- ===== Ajouts 9C ===== -->
+    <string name="action_next">التالي</string>
+    <string name="field_email">البريد الإلكتروني</string>
+
+    <!-- Écran de test RTL (provisoire) -->
+    <string name="rtl_test_title">اختبار اتجاه الكتابة</string>
+    <string name="rtl_test_icon_caption">سهم ينعكس تلقائيًا</string>
+    <string name="rtl_test_input_caption">حقول الإدخال</string>
+    <string name="rtl_test_description_hint">وصف الإنجاز</string>
+    <string name="rtl_test_number_caption">الأعداد والنقاط</string>
+    <string name="rtl_test_margin_caption">الهوامش: البداية (صحيح) واليسار (خاطئ)</string>
+    <string name="rtl_test_good_margin">marginStart: يتبع اللغة</string>
+    <string name="rtl_test_bad_margin">marginLeft: يبقى على اليسار</string>
+
+    <!-- ===== Ajouts 10B-2 ===== -->
+    <string name="login_title">تسجيل الدخول</string>
+    <string name="login_test_notice">شاشة تجريبية مؤقتة: سيتم تطوير تسجيل الدخول الحقيقي (البريد الإلكتروني وكلمة المرور) في المرحلة 2.</string>
+    <string name="login_test_troop">الدخول كفرقة (تجريبي)</string>
+    <string name="login_test_commission">الدخول كلجنة (تجريبي)</string>
+
+    <string name="troop_dashboard_title">فضاء الفرقة</string>
+    <string name="commission_dashboard_title">فضاء اللجنة</string>
+    <string name="dashboard_test_notice">شاشة مؤقتة: ستتم إضافة لوحة القيادة الحقيقية لاحقًا.</string>
+    <string name="dashboard_role_label">الدور الحالي: %1$s</string>
+    <string name="dashboard_try_commission">محاولة فتح فضاء اللجنة (تجريبي)</string>
+    <string name="dashboard_try_troop">محاولة فتح فضاء الفرقة (تجريبي)</string>
+
+    <string name="action_logout">تسجيل الخروج</string>
+    <string name="error_access_denied">تم رفض الوصول: هذه الشاشة مخصصة لدور آخر.</string>
+</resources>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Couleurs de base -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Palette principale : rouge scout tunisien -->
+    <color name="scout_red">#E30613</color>
+    <color name="scout_red_dark">#B00020</color>
+    <color name="scout_pink_light">#FCEBED</color>
+
+    <!-- Alias de compatibilité : anciens noms conservés, valeurs rouges -->
+    <color name="scout_green">@color/scout_red</color>
+    <color name="scout_green_dark">@color/scout_red_dark</color>
+    <color name="scout_green_light">@color/scout_pink_light</color>
+
+    <!-- Couleurs complémentaires (inchangées) -->
+    <color name="scout_yellow">#F9A825</color>
+    <color name="scout_yellow_light">#FFF3D6</color>
+    <color name="scout_brown">#6D4C41</color>
+
+    <!-- Fonds et surfaces -->
+    <color name="background">#F5F5F5</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="divider">#E0E0E0</color>
+
+    <!-- Textes -->
+    <color name="text_primary">#242424</color>
+    <color name="text_secondary">#616161</color>
+    <color name="text_on_primary">#FFFFFF</color>
+
+    <!-- Erreur -->
+    <color name="error">#B00020</color>
+
+    <!-- Statuts des soumissions (inchangés) -->
+    <color name="status_draft">#757575</color>
+    <color name="status_submitted">#1976D2</color>
+    <color name="status_under_evaluation">#F57C00</color>
+    <color name="status_revision_requested">#7B1FA2</color>
+    <color name="status_validated">#2E7D32</color>
+    <color name="status_rejected">#C62828</color>
+
+    <!-- Podium du classement (inchangé) -->
+    <color name="rank_gold">#FFC107</color>
+    <color name="rank_silver">#B0BEC5</color>
+    <color name="rank_bronze">#CD7F32</color>
+
+</resources>

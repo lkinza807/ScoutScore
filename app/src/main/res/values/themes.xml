@@ -1,0 +1,18 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.ScoutScore" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/scout_red</item>
+        <item name="colorOnPrimary">@color/text_on_primary</item>
+        <item name="colorPrimaryContainer">@color/scout_pink_light</item>
+        <item name="colorOnPrimaryContainer">@color/scout_red_dark</item>
+        <item name="colorSecondary">@color/scout_red_dark</item>
+        <item name="colorOnSecondary">@color/text_on_primary</item>
+        <item name="colorError">@color/error</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:statusBarColor" tools:targetApi="l">@color/scout_red_dark</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+    </style>
+
+</resources>
