@@ -115,4 +115,39 @@
     <string name="login_error_empty">يرجى إدخال البريد الإلكتروني وكلمة المرور.</string>
     <string name="login_error_invalid">البريد الإلكتروني أو كلمة المرور غير صحيحة، أو الحساب معطّل.</string>
     <string name="login_demo_title">حسابات تجريبية</string>
+    <!-- ===== T2 : espace troupe ===== -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_activities">الأنشطة</string>
+    <string name="nav_submissions">الإيداعات</string>
+    <string name="nav_profile">الملف الشخصي</string>
+
+    <string name="points_format">%1$s نقطة</string>
+    <string name="participation_not_started">لم تبدأ</string>
+
+    <string name="troop_dashboard_welcome">مرحبًا، %1$s</string>
+    <string name="troop_dashboard_no_competition">لا توجد مسابقة نشطة حاليًا.</string>
+    <string name="troop_dashboard_points_label">النقاط المصادق عليها</string>
+    <string name="troop_dashboard_done">الأنشطة المنجزة</string>
+    <string name="troop_dashboard_pending">الإيداعات قيد الانتظار</string>
+    <string name="troop_dashboard_notifications">آخر الإشعارات</string>
+    <string name="troop_dashboard_no_notifications">لا توجد إشعارات.</string>
+    <string name="troop_dashboard_history">السجل الأخير</string>
+    <string name="troop_dashboard_no_history">لا توجد إيداعات حتى الآن.</string>
+
+    <string name="troop_activities_title">الأنشطة</string>
+    <string name="troop_activities_mandatory">الأنشطة الإجبارية</string>
+    <string name="troop_activities_bonus">الأنشطة الإضافية</string>
+    <string name="troop_activities_empty">لا توجد أنشطة متاحة.</string>
+    <string name="troop_activity_max_format">الحد الأقصى %1$s نقطة</string>
+
+    <string name="troop_submissions_title">إيداعاتي</string>
+    <string name="troop_submissions_placeholder">ستُستكمل هذه الشاشة في المرحلة التالية.</string>
+
+    <string name="troop_profile_title">الملف الشخصي والإعدادات</string>
+    <string name="troop_profile_troop">الفرقة</string>
+    <string name="troop_profile_group">المجموعة</string>
+    <string name="troop_profile_responsible">المسؤول</string>
+    <string name="troop_profile_contact">الاتصال</string>
+    <string name="troop_profile_account">الحساب المتصل</string>
+    <string name="troop_profile_language">اللغة</string>
 </resources>

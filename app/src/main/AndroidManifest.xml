@@ -25,6 +25,15 @@
         <activity
             android:name=".troop.TroopDashboardActivity"
             android:exported="false" />
+        <activity
+            android:name=".troop.TroopActivitiesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".troop.TroopSubmissionsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".troop.TroopProfileActivity"
+            android:exported="false" />
 
         <!-- Interface COMMISSION -->
         <activity

@@ -119,4 +119,39 @@
     <string name="login_error_invalid">E-mail ou mot de passe incorrect, ou compte désactivé.</string>
     <string name="login_demo_title">Comptes de démonstration</string>
     <string name="login_demo_accounts" translatable="false">commission@scoutscore.tn / Commission2026\ntroupe1@scoutscore.tn / Troupe2026\ntroupe2@scoutscore.tn / Troupe2026\ntroupe3@scoutscore.tn / Troupe2026</string>
+    <!-- ===== T2 : espace troupe ===== -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_activities">Activités</string>
+    <string name="nav_submissions">Dépôts</string>
+    <string name="nav_profile">Profil</string>
+
+    <string name="points_format">%1$s pts</string>
+    <string name="participation_not_started">Non commencée</string>
+
+    <string name="troop_dashboard_welcome">Bonjour, %1$s</string>
+    <string name="troop_dashboard_no_competition">Aucune compétition active pour le moment.</string>
+    <string name="troop_dashboard_points_label">Points validés</string>
+    <string name="troop_dashboard_done">Activités terminées</string>
+    <string name="troop_dashboard_pending">Soumissions en attente</string>
+    <string name="troop_dashboard_notifications">Dernières notifications</string>
+    <string name="troop_dashboard_no_notifications">Aucune notification.</string>
+    <string name="troop_dashboard_history">Historique récent</string>
+    <string name="troop_dashboard_no_history">Aucune soumission pour le moment.</string>
+
+    <string name="troop_activities_title">Activités</string>
+    <string name="troop_activities_mandatory">Activités obligatoires</string>
+    <string name="troop_activities_bonus">Activités bonus</string>
+    <string name="troop_activities_empty">Aucune activité disponible.</string>
+    <string name="troop_activity_max_format">Max. %1$s pts</string>
+
+    <string name="troop_submissions_title">Mes dépôts</string>
+    <string name="troop_submissions_placeholder">Cet écran sera complété à la prochaine étape.</string>
+
+    <string name="troop_profile_title">Profil et paramètres</string>
+    <string name="troop_profile_troop">Troupe</string>
+    <string name="troop_profile_group">Groupe</string>
+    <string name="troop_profile_responsible">Responsable</string>
+    <string name="troop_profile_contact">Contact</string>
+    <string name="troop_profile_account">Compte connecté</string>
+    <string name="troop_profile_language">Langue</string>
 </resources>
