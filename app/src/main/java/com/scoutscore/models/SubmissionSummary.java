@@ -1,10 +1,12 @@
 package com.scoutscore.models;
 
-// Résumé d'une soumission pour les listes (titre de l'activité et points obtenus inclus)
+// Résumé d'une soumission pour les listes (titre de l'activité, troupe et points obtenus inclus)
 public class SubmissionSummary {
 
     private int submissionId;
     private int competitionActivityId;
+    private int troopId;
+    private String troopName;
     private String activityTitle;
     private String activityType;
     private String status;
@@ -18,6 +20,12 @@ public class SubmissionSummary {
 
     public int getCompetitionActivityId() { return competitionActivityId; }
     public void setCompetitionActivityId(int competitionActivityId) { this.competitionActivityId = competitionActivityId; }
+
+    public int getTroopId() { return troopId; }
+    public void setTroopId(int troopId) { this.troopId = troopId; }
+
+    public String getTroopName() { return troopName; }
+    public void setTroopName(String troopName) { this.troopName = troopName; }
 
     public String getActivityTitle() { return activityTitle; }
     public void setActivityTitle(String activityTitle) { this.activityTitle = activityTitle; }

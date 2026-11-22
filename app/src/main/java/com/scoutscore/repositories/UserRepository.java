@@ -66,7 +66,19 @@ public class UserRepository {
         }
         return ids;
     }
-
+    // Comptes actifs d'une troupe (pour lui envoyer des notifications)
+    public List<Integer> getTroopUserIds(int troopId) {
+        List<Integer> ids = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor c = db.query(DatabaseHelper.TABLE_USERS, new String[]{"id"},
+                "role = ? AND troopId = ? AND active = 1",
+                new String[]{Constants.ROLE_TROOP, String.valueOf(troopId)}, null, null, null)) {
+            while (c.moveToNext()) {
+                ids.add(c.getInt(0));
+            }
+        }
+        return ids;
+    }
     // Convertit la ligne courante du curseur en objet User
     private User fromCursor(Cursor c) {
         User user = new User();

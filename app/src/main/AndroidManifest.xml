@@ -35,10 +35,6 @@
             android:name=".troop.TroopProfileActivity"
             android:exported="false" />
 
-        <!-- Interface COMMISSION -->
-        <activity
-            android:name=".commission.CommissionDashboardActivity"
-            android:exported="false" />
         <activity
             android:name=".troop.TroopActivityDetailActivity"
             android:exported="false" />
@@ -46,6 +42,32 @@
             android:name=".troop.TroopSubmissionFormActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Interface COMMISSION -->
+        <activity
+            android:name=".commission.CommissionDashboardActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".commission.CommissionSubmissionsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".commission.CommissionReviewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".commission.CommissionProfileActivity"
+            android:exported="false" />
+
+        <!-- Ouverture des pièces jointes par une autre application (galerie, lecteur PDF) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
     </application>
 

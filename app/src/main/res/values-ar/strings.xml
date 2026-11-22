@@ -194,4 +194,57 @@
     <string name="troop_form_notice_processing">هذا الإيداع قيد المعالجة من طرف اللجنة.</string>
     <string name="troop_form_notice_closed">الإيداعات مغلقة في هذه المسابقة.</string>
     <string name="troop_submissions_empty">لا توجد إيداعات حاليًا. اختر نشاطًا للبدء.</string>
+
+    <!-- ===== T4-A : espace commission ===== -->
+    <string name="nav_commission_submissions">الإيداعات</string>
+
+    <string name="commission_dashboard_no_competition">لا توجد مسابقة نشطة حاليًا.</string>
+    <string name="commission_stat_troops">الفرق المشاركة</string>
+    <string name="commission_stat_mandatory">الأنشطة الإجبارية</string>
+    <string name="commission_stat_bonus">الأنشطة الإضافية</string>
+    <string name="commission_stat_pending">إيداعات قيد الانتظار</string>
+    <string name="commission_stat_validated">إيداعات مصادق عليها</string>
+    <string name="commission_progress_label">التقدم العام (الأنشطة الإجبارية)</string>
+    <string name="commission_progress_value">%1$d%%</string>
+    <string name="commission_dashboard_notifications">آخر الإشعارات</string>
+    <string name="commission_dashboard_no_notifications">لا توجد إشعارات.</string>
+
+    <string name="commission_submissions_title">الإيداعات</string>
+    <string name="filter_all_statuses">جميع الحالات</string>
+    <string name="filter_all_troops">جميع الفرق</string>
+    <string name="filter_all_types">جميع الأنواع</string>
+    <string name="filter_all_activities">جميع الأنشطة</string>
+    <string name="commission_submissions_empty">لا توجد إيداعات مطابقة للمرشحات.</string>
+    <string name="commission_submissions_no_competition">لا توجد مسابقة نشطة حاليًا.</string>
+
+    <string name="commission_review_title">مراجعة الإيداع</string>
+    <string name="commission_review_troop">الفرقة</string>
+    <string name="commission_review_description">وصف الإنجاز</string>
+    <string name="commission_review_completion_date">تاريخ الإنجاز</string>
+    <string name="commission_review_submitted_at">تاريخ الإرسال</string>
+    <string name="commission_review_objectives">الأهداف المحققة</string>
+    <string name="commission_review_evidence">الوثائق الداعمة</string>
+    <string name="commission_review_no_evidence">لا توجد مرفقات.</string>
+    <string name="commission_review_revision_label">التعديلات المطلوبة</string>
+    <string name="commission_review_rejected_label">سبب الرفض</string>
+
+    <string name="commission_action_start">بدء التقييم</string>
+    <string name="commission_action_revision">طلب تعديلات</string>
+    <string name="commission_action_reject">رفض</string>
+    <string name="commission_dialog_revision_title">طلب تعديلات</string>
+    <string name="commission_dialog_revision_hint">اشرح ما يجب على الفرقة تعديله</string>
+    <string name="commission_dialog_reject_title">رفض الإيداع</string>
+    <string name="commission_dialog_reject_hint">سبب الرفض</string>
+    <string name="commission_comment_required">التعليق إجباري.</string>
+    <string name="commission_toast_started">بدأ التقييم.</string>
+    <string name="commission_toast_revision">تم طلب التعديلات من الفرقة.</string>
+    <string name="commission_toast_rejected">تم رفض الإيداع.</string>
+    <string name="commission_error_state">تمت معالجة هذا الإيداع من قبل.</string>
+    <string name="commission_error_closed">المسابقة منتهية: الإجراء غير ممكن.</string>
+    <string name="commission_error_open_file">لا يوجد تطبيق قادر على فتح هذا الملف.</string>
+    <string name="commission_error_file_missing">الملف غير موجود.</string>
+
+    <string name="commission_profile_title">الملف الشخصي والإعدادات</string>
+    <string name="commission_profile_account">الحساب المتصل</string>
+    <string name="commission_profile_language">اللغة</string>
 </resources>

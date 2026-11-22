@@ -198,4 +198,57 @@
     <string name="troop_form_notice_processing">Cette soumission est en cours de traitement par la commission.</string>
     <string name="troop_form_notice_closed">Les dépôts sont fermés pour cette compétition.</string>
     <string name="troop_submissions_empty">Aucun dépôt pour le moment. Choisissez une activité pour commencer.</string>
+
+    <!-- ===== T4-A : espace commission ===== -->
+    <string name="nav_commission_submissions">Soumissions</string>
+
+    <string name="commission_dashboard_no_competition">Aucune compétition active pour le moment.</string>
+    <string name="commission_stat_troops">Troupes participantes</string>
+    <string name="commission_stat_mandatory">Activités obligatoires</string>
+    <string name="commission_stat_bonus">Activités bonus</string>
+    <string name="commission_stat_pending">Soumissions en attente</string>
+    <string name="commission_stat_validated">Soumissions validées</string>
+    <string name="commission_progress_label">Progression générale (activités obligatoires)</string>
+    <string name="commission_progress_value">%1$d%%</string>
+    <string name="commission_dashboard_notifications">Dernières notifications</string>
+    <string name="commission_dashboard_no_notifications">Aucune notification.</string>
+
+    <string name="commission_submissions_title">Soumissions</string>
+    <string name="filter_all_statuses">Tous les statuts</string>
+    <string name="filter_all_troops">Toutes les troupes</string>
+    <string name="filter_all_types">Tous les types</string>
+    <string name="filter_all_activities">Toutes les activités</string>
+    <string name="commission_submissions_empty">Aucune soumission ne correspond aux filtres.</string>
+    <string name="commission_submissions_no_competition">Aucune compétition active pour le moment.</string>
+
+    <string name="commission_review_title">Examen de la soumission</string>
+    <string name="commission_review_troop">Troupe</string>
+    <string name="commission_review_description">Description de la réalisation</string>
+    <string name="commission_review_completion_date">Date de réalisation</string>
+    <string name="commission_review_submitted_at">Envoyée le</string>
+    <string name="commission_review_objectives">Objectifs atteints</string>
+    <string name="commission_review_evidence">Pièces justificatives</string>
+    <string name="commission_review_no_evidence">Aucune pièce jointe.</string>
+    <string name="commission_review_revision_label">Corrections demandées</string>
+    <string name="commission_review_rejected_label">Motif du rejet</string>
+
+    <string name="commission_action_start">Démarrer l\'évaluation</string>
+    <string name="commission_action_revision">Demander des corrections</string>
+    <string name="commission_action_reject">Rejeter</string>
+    <string name="commission_dialog_revision_title">Demander des corrections</string>
+    <string name="commission_dialog_revision_hint">Expliquez ce que la troupe doit corriger</string>
+    <string name="commission_dialog_reject_title">Rejeter la soumission</string>
+    <string name="commission_dialog_reject_hint">Motif du rejet</string>
+    <string name="commission_comment_required">Un commentaire est obligatoire.</string>
+    <string name="commission_toast_started">Évaluation démarrée.</string>
+    <string name="commission_toast_revision">Correction demandée à la troupe.</string>
+    <string name="commission_toast_rejected">Soumission rejetée.</string>
+    <string name="commission_error_state">Cette soumission a déjà été traitée.</string>
+    <string name="commission_error_closed">La compétition est finalisée : action impossible.</string>
+    <string name="commission_error_open_file">Aucune application ne peut ouvrir ce fichier.</string>
+    <string name="commission_error_file_missing">Fichier introuvable.</string>
+
+    <string name="commission_profile_title">Profil et paramètres</string>
+    <string name="commission_profile_account">Compte connecté</string>
+    <string name="commission_profile_language">Langue</string>
 </resources>
