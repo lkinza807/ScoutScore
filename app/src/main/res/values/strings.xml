@@ -251,4 +251,29 @@
     <string name="commission_profile_title">Profil et paramètres</string>
     <string name="commission_profile_account">Compte connecté</string>
     <string name="commission_profile_language">Langue</string>
+
+    <!-- ===== T4-B : évaluation ===== -->
+    <string name="score_fraction_format" translatable="false">%1$s / %2$s</string>
+    <string name="eval_title">Évaluation</string>
+    <string name="eval_level_format">%1$s : %2$s</string>
+    <string name="eval_manual_hint">Note entre 0 et %1$s</string>
+    <string name="eval_error_manual_range">La note doit être comprise entre 0 et %1$s.</string>
+    <string name="eval_awarded_format">Points attribués : %1$s / %2$s</string>
+    <string name="eval_not_evaluated">Non évalué</string>
+    <string name="eval_total_format">Total : %1$s / %2$s</string>
+    <string name="eval_progress_format">Critères évalués : %1$d / %2$d</string>
+    <string name="eval_button_recap">Voir le récapitulatif</string>
+    <string name="eval_recap_title">Récapitulatif de la note</string>
+    <string name="eval_recap_line">• %1$s : %2$s (%3$s / %4$s)</string>
+    <string name="eval_recap_continue">Continuer</string>
+    <string name="eval_confirm_title">Valider définitivement ?</string>
+    <string name="eval_confirm_message">La note de %1$s / %2$s deviendra officielle et verrouillée. Elle ne pourra plus être modifiée.</string>
+    <string name="eval_confirm_ok">Valider la note</string>
+    <string name="eval_toast_validated">Note validée et enregistrée.</string>
+    <string name="eval_error_incomplete">Tous les critères doivent être évalués.</string>
+    <string name="eval_error_value">Une note manuelle est invalide.</string>
+    <string name="eval_error_not_ready">Cette soumission n\'est pas en cours d\'évaluation.</string>
+    <string name="commission_action_evaluate">Noter la soumission</string>
+    <string name="review_score_title">Note officielle</string>
+    <string name="review_score_validated_at">Validée le %1$s</string>
 </resources>

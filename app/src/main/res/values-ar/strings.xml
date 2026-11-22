@@ -247,4 +247,28 @@
     <string name="commission_profile_title">الملف الشخصي والإعدادات</string>
     <string name="commission_profile_account">الحساب المتصل</string>
     <string name="commission_profile_language">اللغة</string>
+
+    <!-- ===== T4-B : évaluation ===== -->
+    <string name="eval_title">التقييم</string>
+    <string name="eval_level_format">%1$s: %2$s</string>
+    <string name="eval_manual_hint">درجة بين 0 و %1$s</string>
+    <string name="eval_error_manual_range">يجب أن تكون الدرجة بين 0 و %1$s.</string>
+    <string name="eval_awarded_format">النقاط الممنوحة: %1$s / %2$s</string>
+    <string name="eval_not_evaluated">لم يتم التقييم</string>
+    <string name="eval_total_format">المجموع: %1$s / %2$s</string>
+    <string name="eval_progress_format">المعايير المقيّمة: %1$d / %2$d</string>
+    <string name="eval_button_recap">عرض الملخص</string>
+    <string name="eval_recap_title">ملخص الدرجة</string>
+    <string name="eval_recap_line">• %1$s: %2$s (%3$s / %4$s)</string>
+    <string name="eval_recap_continue">متابعة</string>
+    <string name="eval_confirm_title">المصادقة النهائية؟</string>
+    <string name="eval_confirm_message">ستصبح الدرجة %1$s / %2$s رسمية ومقفلة، ولن يمكن تعديلها.</string>
+    <string name="eval_confirm_ok">المصادقة على الدرجة</string>
+    <string name="eval_toast_validated">تمت المصادقة على الدرجة وحفظها.</string>
+    <string name="eval_error_incomplete">يجب تقييم جميع المعايير.</string>
+    <string name="eval_error_value">درجة يدوية غير صالحة.</string>
+    <string name="eval_error_not_ready">هذا الإيداع ليس قيد التقييم.</string>
+    <string name="commission_action_evaluate">تقييم الإيداع</string>
+    <string name="review_score_title">الدرجة الرسمية</string>
+    <string name="review_score_validated_at">تمت المصادقة في %1$s</string>
 </resources>

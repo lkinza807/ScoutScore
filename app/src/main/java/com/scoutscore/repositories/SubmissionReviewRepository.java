@@ -5,7 +5,14 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.DatabaseUtils;
 import android.database.sqlite.SQLiteDatabase;
+import com.scoutscore.models.CriterionInput;
+import com.scoutscore.utils.DateUtils;
+import com.scoutscore.utils.ScoreCalculator;
 
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
 import com.scoutscore.database.DatabaseHelper;
 import com.scoutscore.models.CommissionStats;
 import com.scoutscore.models.Submission;
@@ -198,7 +205,134 @@ public class SubmissionReviewRepository {
             return OK;
         });
     }
+    // ===================== VALIDATION DE LA NOTE =====================
 
+    // Calcule et enregistre la note officielle.
+    // Tout est RECALCULÉ ici à partir de la base : on ne fait jamais confiance
+    // aux chiffres affichés par l'écran, seulement aux choix de la commission.
+    public int validate(int submissionId, int evaluatorId, List<CriterionInput> inputs) {
+        return inTransaction(db -> {
+
+            // 1. Seule une soumission en cours d'évaluation peut être validée,
+            //    dans une compétition encore ouverte
+            Submission s = load(db, submissionId);
+            if (s == null || !SubmissionStatusRules.canTransition(
+                    s.getStatus(), Constants.STATUS_VALIDATED)) {
+                return ERR_STATE;
+            }
+            if (isClosed(db, s.getCompetitionId())) {
+                return ERR_CLOSED;
+            }
+
+            // 2. Jamais deux notes pour la même soumission
+            if (DatabaseUtils.queryNumEntries(db, DatabaseHelper.TABLE_SCORES,
+                    "submissionId = ?", new String[]{String.valueOf(submissionId)}) > 0) {
+                return ERR_STATE;
+            }
+
+            // 3. Maximum de l'activité (copie figée)
+            double activityMax;
+            try (Cursor c = db.query(DatabaseHelper.TABLE_COMPETITION_ACTIVITIES,
+                    new String[]{"maxPointsSnapshot"}, "id = ?",
+                    new String[]{String.valueOf(s.getCompetitionActivityId())}, null, null, null)) {
+                if (!c.moveToFirst()) {
+                    return ERR_STATE;
+                }
+                activityMax = c.getDouble(0);
+            }
+
+            // 4. Critères figés de l'activité : id -> {maximum, % bien, % moyen, % médiocre}
+            Map<Integer, double[]> criteria = new LinkedHashMap<>();
+            try (Cursor c = db.query(DatabaseHelper.TABLE_COMPETITION_CRITERIA,
+                    new String[]{"id", "maxPoints", "bienPercentage", "moyenPercentage",
+                            "mediocrePercentage"},
+                    "competitionActivityId = ?",
+                    new String[]{String.valueOf(s.getCompetitionActivityId())},
+                    null, null, "id")) {
+                while (c.moveToNext()) {
+                    criteria.put(c.getInt(0), new double[]{c.getDouble(1), c.getDouble(2),
+                            c.getDouble(3), c.getDouble(4)});
+                }
+            }
+
+            // 5. TOUS les critères doivent être évalués, une seule fois chacun
+            if (criteria.isEmpty() || inputs == null || inputs.size() != criteria.size()) {
+                return ERR_INCOMPLETE;
+            }
+
+            double total = 0;
+            Set<Integer> seen = new HashSet<>();
+            List<ContentValues> rows = new ArrayList<>();
+
+            for (CriterionInput input : inputs) {
+                int criterionId = input.getCompetitionCriterionId();
+                double[] def = criteria.get(criterionId);
+                if (def == null || !seen.add(criterionId)) {
+                    return ERR_INCOMPLETE;   // critère inconnu ou évalué deux fois
+                }
+                double max = def[0];
+
+                ContentValues row = new ContentValues();
+                row.put("competitionCriterionId", criterionId);
+                row.put("criterionMaxPoints", max);
+
+                double awarded;
+                if (Constants.MODE_MANUAL.equals(input.getMode())) {
+                    double value = input.getManualValue();
+                    if (Double.isNaN(value) || !ScoreCalculator.isValidManual(value, max)) {
+                        return ERR_VALUE;    // la note manuelle sort de 0..maximum
+                    }
+                    awarded = ScoreCalculator.round2(value);
+                    row.put("evaluationMode", Constants.MODE_MANUAL);
+                    row.putNull("selectedLevel");
+                    row.putNull("selectedPercentage");
+                    row.put("manualScore", awarded);
+                } else if (Constants.MODE_LEVEL.equals(input.getMode())) {
+                    double percentage = ScoreCalculator.percentageForLevel(
+                            input.getLevel(), def[1], def[2], def[3]);
+                    if (percentage < 0) {
+                        return ERR_VALUE;    // niveau inconnu
+                    }
+                    awarded = ScoreCalculator.levelPoints(max, percentage);
+                    row.put("evaluationMode", Constants.MODE_LEVEL);
+                    row.put("selectedLevel", input.getLevel());
+                    row.put("selectedPercentage", percentage);
+                    row.putNull("manualScore");
+                } else {
+                    return ERR_VALUE;
+                }
+                row.put("awardedPoints", awarded);
+                total += awarded;
+                rows.add(row);
+            }
+
+            // 6. Le total ne dépasse jamais le maximum de l'activité
+            total = ScoreCalculator.clampTotal(total, activityMax);
+
+            // 7. Enregistrement : note officielle (verrouillée par sa date de validation)
+            ContentValues score = new ContentValues();
+            score.put("submissionId", submissionId);
+            score.put("evaluatorId", evaluatorId);
+            score.put("automaticTotal", total);
+            score.put("finalScore", total);
+            score.put("validatedAt", DateUtils.now());
+            long scoreId = db.insertOrThrow(DatabaseHelper.TABLE_SCORES, null, score);
+
+            for (ContentValues row : rows) {
+                row.put("scoreId", scoreId);
+                db.insertOrThrow(DatabaseHelper.TABLE_CRITERION_SCORES, null, row);
+            }
+
+            // 8. Statut final, notification de la troupe, journal d'audit
+            if (!updateStatus(db, s, Constants.STATUS_VALIDATED, null)) {
+                return ERR_STATE;            // quelqu'un l'a modifiée entre-temps : tout est annulé
+            }
+            notifyTroop(s.getTroopId(), Constants.NOTIF_SUBMISSION_VALIDATED, submissionId);
+            AuditRepository.log(db, evaluatorId, Constants.AUDIT_VALIDATE_SCORE,
+                    submissionId, "score=" + total);
+            return OK;
+        });
+    }
     // ===================== OUTILS =====================
 
     // Exécute le travail dans une transaction : tout est enregistré, ou rien

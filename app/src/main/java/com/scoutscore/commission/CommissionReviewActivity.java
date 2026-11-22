@@ -33,6 +33,8 @@ import com.scoutscore.utils.FormatUtils;
 import com.scoutscore.utils.IntentKeys;
 import com.scoutscore.utils.LabelHelper;
 import com.scoutscore.utils.UiHelper;
+import com.scoutscore.models.CriterionScoreRow;
+import com.scoutscore.repositories.ScoreRepository;
 
 import java.io.File;
 
@@ -101,10 +103,44 @@ public class CommissionReviewActivity extends CommissionBaseActivity {
         }
 
         bindComment(s);
+        bindScore(s, activity);
         fillEvidence();
         bindActions(s);
     }
+    // Note officielle et son détail, affichés seulement pour une soumission validée
+    private void bindScore(Submission s, CompetitionActivity activity) {
+        View card = findViewById(R.id.cardReviewScore);
+        ScoreRepository scores = new ScoreRepository(this);
+        Double finalScore = Constants.STATUS_VALIDATED.equals(s.getStatus())
+                ? scores.getFinalScore(s.getId()) : null;
 
+        if (finalScore == null) {
+            card.setVisibility(View.GONE);
+            return;
+        }
+        card.setVisibility(View.VISIBLE);
+
+        ((TextView) findViewById(R.id.tvReviewScoreTotal)).setText(getString(
+                R.string.score_fraction_format,
+                FormatUtils.number(this, finalScore),
+                FormatUtils.number(this, activity.getMaxPointsSnapshot())));
+        ((TextView) findViewById(R.id.tvReviewScoreDate)).setText(getString(
+                R.string.review_score_validated_at,
+                FormatUtils.dateOrDateTime(this, scores.getValidatedAt(s.getId()))));
+
+        LinearLayout lines = findViewById(R.id.llReviewScoreLines);
+        lines.removeAllViews();
+        LayoutInflater inflater = LayoutInflater.from(this);
+        for (CriterionScoreRow row : scores.getCriterionRows(s.getId())) {
+            TextView line = (TextView) inflater.inflate(R.layout.item_score_line, lines, false);
+            String level = row.isManual() ? Constants.MODE_MANUAL : row.getLevel();
+            line.setText(getString(R.string.eval_recap_line, row.getName(),
+                    LabelHelper.evaluationLevel(this, level),
+                    FormatUtils.number(this, row.getAwardedPoints()),
+                    FormatUtils.number(this, row.getMaxPoints())));
+            lines.addView(line);
+        }
+    }
     private void bindComment(Submission s) {
         View card = findViewById(R.id.cardReviewComment);
         String comment = s.getReviewComment();
@@ -172,24 +208,8 @@ public class CommissionReviewActivity extends CommissionBaseActivity {
 
     // ---------- Actions selon le statut ----------
 
-    private void bindActions(Submission s) {
-        boolean submitted = Constants.STATUS_SUBMITTED.equals(s.getStatus());
-        boolean underEvaluation = Constants.STATUS_UNDER_EVALUATION.equals(s.getStatus());
-
-        findViewById(R.id.llReviewActions).setVisibility(
-                submitted || underEvaluation ? View.VISIBLE : View.GONE);
-
-        Button btnStart = findViewById(R.id.btnStartEval);
-        btnStart.setVisibility(submitted ? View.VISIBLE : View.GONE);
-        btnStart.setOnClickListener(v -> handleResult(
-                new SubmissionReviewRepository(this).startEvaluation(submissionId),
-                R.string.commission_toast_started));
-
-        findViewById(R.id.btnRevision).setOnClickListener(v -> showCommentDialog(false));
-        findViewById(R.id.btnReject).setOnClickListener(v -> showCommentDialog(true));
-    }
-
     // Boîte de dialogue avec un commentaire obligatoire (correction ou motif de rejet)
+
     private void showCommentDialog(boolean reject) {
         View view = LayoutInflater.from(this).inflate(R.layout.dialog_comment, null);
         EditText etComment = view.findViewById(R.id.etComment);
@@ -225,7 +245,6 @@ public class CommissionReviewActivity extends CommissionBaseActivity {
                 }));
         dialog.show();
     }
-
     private void handleResult(int result, int successMessageRes) {
         int messageRes;
         switch (result) {
@@ -247,5 +266,31 @@ public class CommissionReviewActivity extends CommissionBaseActivity {
         }
         Toast.makeText(this, messageRes, Toast.LENGTH_LONG).show();
         bind();   // affiche le nouveau statut
+    }
+
+    private void bindActions(Submission s) {
+        boolean submitted = Constants.STATUS_SUBMITTED.equals(s.getStatus());
+        boolean underEvaluation = Constants.STATUS_UNDER_EVALUATION.equals(s.getStatus());
+
+        findViewById(R.id.llReviewActions).setVisibility(
+                submitted || underEvaluation ? View.VISIBLE : View.GONE);
+
+        Button btnStart = findViewById(R.id.btnStartEval);
+        btnStart.setVisibility(submitted ? View.VISIBLE : View.GONE);
+        btnStart.setOnClickListener(v -> handleResult(
+                new SubmissionReviewRepository(this).startEvaluation(submissionId),
+                R.string.commission_toast_started));
+
+        // La notation n'est possible que pendant l'évaluation
+        Button btnEvaluate = findViewById(R.id.btnEvaluate);
+        btnEvaluate.setVisibility(underEvaluation ? View.VISIBLE : View.GONE);
+        btnEvaluate.setOnClickListener(v -> {
+            Intent intent = new Intent(this, CommissionEvaluationActivity.class);
+            intent.putExtra(IntentKeys.EXTRA_SUBMISSION_ID, submissionId);
+            startActivity(intent);
+        });
+
+        findViewById(R.id.btnRevision).setOnClickListener(v -> showCommentDialog(false));
+        findViewById(R.id.btnReject).setOnClickListener(v -> showCommentDialog(true));
     }
 }

@@ -57,6 +57,10 @@
         <activity
             android:name=".commission.CommissionProfileActivity"
             android:exported="false" />
+        <activity
+            android:name=".commission.CommissionEvaluationActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <!-- Ouverture des pièces jointes par une autre application (galerie, lecteur PDF) -->
         <provider
