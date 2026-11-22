@@ -8,7 +8,7 @@ import androidx.activity.OnBackPressedCallback;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.scoutscore.R;
 
-// Base des écrans à onglets de la commission (Accueil, Soumissions, Profil)
+// Base des écrans à onglets de la commission (Accueil, Soumissions, Classement, Profil)
 public abstract class CommissionTabActivity extends CommissionBaseActivity {
 
     private boolean ready = false;
@@ -60,6 +60,8 @@ public abstract class CommissionTabActivity extends CommissionBaseActivity {
                 openTab(CommissionDashboardActivity.class);
             } else if (id == R.id.nav_submissions) {
                 openTab(CommissionSubmissionsActivity.class);
+            } else if (id == R.id.nav_ranking) {
+                openTab(CommissionRankingActivity.class);
             } else if (id == R.id.nav_profile) {
                 openTab(CommissionProfileActivity.class);
             }

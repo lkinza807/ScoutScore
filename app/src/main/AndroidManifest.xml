@@ -42,7 +42,12 @@
             android:name=".troop.TroopSubmissionFormActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
+        <activity
+            android:name=".troop.TroopRankingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".commission.CommissionRankingActivity"
+            android:exported="false" />
         <!-- Interface COMMISSION -->
         <activity
             android:name=".commission.CommissionDashboardActivity"

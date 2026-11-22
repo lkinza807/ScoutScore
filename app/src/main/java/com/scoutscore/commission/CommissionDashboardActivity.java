@@ -24,11 +24,16 @@ import com.scoutscore.utils.FormatUtils;
 import com.scoutscore.utils.IntentKeys;
 import com.scoutscore.utils.LabelHelper;
 import com.scoutscore.utils.UiHelper;
+import com.scoutscore.adapters.RankingListBinder;
+import com.scoutscore.models.RankingEntry;
+import com.scoutscore.repositories.RankingRepository;
 
 import java.util.List;
 
 public class CommissionDashboardActivity extends CommissionTabActivity {
 
+    private TextView tvDashRankingTitle;
+    private LinearLayout llTopRanking;
     private TextView tvCompetitionTitle;
     private TextView tvCompetitionStatus;
     private TextView tvNoCompetition;
@@ -63,6 +68,8 @@ public class CommissionDashboardActivity extends CommissionTabActivity {
         rowTop = findViewById(R.id.rowTop);
         rowBottom = findViewById(R.id.rowBottom);
         llNotifications = findViewById(R.id.llNotifications);
+        tvDashRankingTitle = findViewById(R.id.tvDashRankingTitle);
+        llTopRanking = findViewById(R.id.llTopRanking);
     }
 
     @Override
@@ -102,6 +109,13 @@ public class CommissionDashboardActivity extends CommissionTabActivity {
             int percent = stats.getProgressPercent();
             progressBar.setProgress(percent);
             tvProgressPercent.setText(getString(R.string.commission_progress_value, percent));
+            // Aperçu du classement : les trois premières troupes
+            RankingRepository rankingRepository = new RankingRepository(this);
+            tvDashRankingTitle.setText(rankingRepository.isPublished(competition.getId())
+                    ? R.string.ranking_title_final : R.string.ranking_title_provisional);
+            List<RankingEntry> ranking = rankingRepository.getRanking(competition.getId());
+            RankingListBinder.fill(this, llTopRanking,
+                    ranking.size() > 3 ? ranking.subList(0, 3) : ranking, -1);
         }
 
         fillNotifications();

@@ -271,4 +271,20 @@
     <string name="commission_action_evaluate">تقييم الإيداع</string>
     <string name="review_score_title">الدرجة الرسمية</string>
     <string name="review_score_validated_at">تمت المصادقة في %1$s</string>
+
+    <!-- ===== T5 : classement ===== -->
+    <string name="nav_ranking">الترتيب</string>
+    <string name="ranking_title">الترتيب</string>
+    <string name="ranking_provisional">مؤقت</string>
+    <string name="ranking_final">نهائي</string>
+    <string name="ranking_empty">لا توجد فرق مرتبة حاليًا.</string>
+    <string name="ranking_no_competition">لا توجد مسابقة نشطة حاليًا.</string>
+    <string name="ranking_you">فرقتكم</string>
+    <string name="ranking_title_provisional">الترتيب المؤقت</string>
+    <string name="ranking_title_final">الترتيب النهائي</string>
+    <string name="ranking_note_provisional">لا تُحتسب إلا الإيداعات المصادق عليها. هذا الترتيب المؤقت يتغير مع كل مصادقة من اللجنة.</string>
+    <string name="ranking_note_final">الترتيب النهائي الذي نشرته اللجنة.</string>
+    <string name="troop_dashboard_ranking_position">ترتيبكم: %1$d من %2$d</string>
+    <string name="troop_dashboard_ranking_none">غير مرتبة</string>
+    <string name="troop_dashboard_ranking_view">عرض الترتيب الكامل</string>
 </resources>

@@ -47,4 +47,18 @@ public final class UiHelper {
         label.setTextColor(ContextCompat.getColor(context,
                 active ? R.color.scout_red : R.color.text_secondary));
     }
+    // Pastille ronde de position : or, argent, bronze pour le podium, grise sinon
+    public static void styleRankBadge(Context context, TextView view, int position, boolean podium) {
+        int colorRes;
+        if (podium) {
+            colorRes = position == 1 ? R.color.rank_gold
+                    : position == 2 ? R.color.rank_silver : R.color.rank_bronze;
+        } else {
+            colorRes = R.color.divider;
+        }
+        view.setText(String.valueOf(position));
+        Drawable background = ContextCompat.getDrawable(context, R.drawable.bg_circle).mutate();
+        background.setTint(ContextCompat.getColor(context, colorRes));
+        view.setBackground(background);
+    }
 }

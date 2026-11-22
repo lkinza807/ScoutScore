@@ -9,6 +9,10 @@
         android:icon="@drawable/ic_nav_submissions"
         android:title="@string/nav_commission_submissions" />
     <item
+        android:id="@+id/nav_ranking"
+        android:icon="@drawable/ic_nav_ranking"
+        android:title="@string/nav_ranking" />
+    <item
         android:id="@+id/nav_profile"
         android:icon="@drawable/ic_nav_profile"
         android:title="@string/nav_profile" />

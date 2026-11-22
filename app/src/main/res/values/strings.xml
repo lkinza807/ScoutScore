@@ -276,4 +276,20 @@
     <string name="commission_action_evaluate">Noter la soumission</string>
     <string name="review_score_title">Note officielle</string>
     <string name="review_score_validated_at">Validée le %1$s</string>
+
+    <!-- ===== T5 : classement ===== -->
+    <string name="nav_ranking">Classement</string>
+    <string name="ranking_title">Classement</string>
+    <string name="ranking_provisional">Provisoire</string>
+    <string name="ranking_final">Final</string>
+    <string name="ranking_empty">Aucune troupe classée pour le moment.</string>
+    <string name="ranking_no_competition">Aucune compétition active pour le moment.</string>
+    <string name="ranking_you">Votre troupe</string>
+    <string name="ranking_title_provisional">Classement provisoire</string>
+    <string name="ranking_title_final">Classement final</string>
+    <string name="ranking_note_provisional">Seules les soumissions validées comptent. Ce classement provisoire évolue à chaque validation de la commission.</string>
+    <string name="ranking_note_final">Classement final publié par la commission.</string>
+    <string name="troop_dashboard_ranking_position">Votre position : %1$d sur %2$d</string>
+    <string name="troop_dashboard_ranking_none">Non classée</string>
+    <string name="troop_dashboard_ranking_view">Voir le classement complet</string>
 </resources>

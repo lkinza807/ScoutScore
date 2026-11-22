@@ -106,6 +106,23 @@
                             android:progressTint="@color/scout_red" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
+                <TextView
+                    android:id="@+id/tvDashRankingTitle"
+                    style="@style/ScoutText.Subtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="@dimen/spacing_medium"
+                    android:textColor="@color/text_primary" />
+
+                <LinearLayout
+                    android:id="@+id/llTopRanking"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:layout_marginEnd="4dp"
+                    android:orientation="vertical" />
             </LinearLayout>
 
             <TextView

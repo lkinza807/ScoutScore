@@ -5,7 +5,10 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.content.Intent;
 
+import com.scoutscore.models.RankingEntry;
+import com.scoutscore.repositories.RankingRepository;
 import com.scoutscore.R;
 import com.scoutscore.auth.SessionManager;
 import com.scoutscore.models.Competition;
@@ -25,6 +28,8 @@ import java.util.List;
 
 public class TroopDashboardActivity extends TroopTabActivity {
 
+    private TextView tvRankPosition;
+    private View cardRanking;
     private TextView tvWelcome;
     private TextView tvCompetitionTitle;
     private TextView tvCompetitionStatus;
@@ -62,6 +67,8 @@ public class TroopDashboardActivity extends TroopTabActivity {
         llCompetitionContent = findViewById(R.id.llCompetitionContent);
         llHistory = findViewById(R.id.llHistory);
         llNotifications = findViewById(R.id.llNotifications);
+        tvRankPosition = findViewById(R.id.tvRankPosition);
+        cardRanking = findViewById(R.id.cardRanking);
     }
 
     @Override
@@ -100,6 +107,20 @@ public class TroopDashboardActivity extends TroopTabActivity {
             tvDone.setText(String.valueOf(
                     submissions.countByStatus(troopId, competitionId, Constants.STATUS_VALIDATED)));
             tvPending.setText(String.valueOf(submissions.countPending(troopId, competitionId)));
+            // Position dans le classement (provisoire ou final)
+            List<RankingEntry> ranking = new RankingRepository(this).getRanking(competitionId);
+            int position = 0;
+            for (RankingEntry e : ranking) {
+                if (e.getTroopId() == troopId) {
+                    position = e.getRankPosition();
+                    break;
+                }
+            }
+            tvRankPosition.setText(position == 0
+                    ? getString(R.string.troop_dashboard_ranking_none)
+                    : getString(R.string.troop_dashboard_ranking_position, position, ranking.size()));
+            cardRanking.setOnClickListener(v ->
+                    startActivity(new Intent(this, TroopRankingActivity.class)));
 
             fillHistory(submissions.getSummariesByTroop(troopId, competitionId, 5));
         }
