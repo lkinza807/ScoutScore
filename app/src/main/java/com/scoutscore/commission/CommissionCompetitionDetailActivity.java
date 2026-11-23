@@ -100,6 +100,11 @@ public class CommissionCompetitionDetailActivity extends CommissionBaseActivity 
             intent.putExtra(IntentKeys.EXTRA_COMPETITION_ID, competitionId);
             startActivity(intent);
         });
+        findViewById(R.id.btnConfig).setOnClickListener(v -> {
+            Intent intent = new Intent(this, CommissionConfigActivity.class);
+            intent.putExtra(IntentKeys.EXTRA_COMPETITION_ID, competitionId);
+            startActivity(intent);
+        });
 
         btnActivate.setVisibility(finalized ? View.GONE : View.VISIBLE);
         btnActivate.setText(active ? R.string.commission_detail_deactivate

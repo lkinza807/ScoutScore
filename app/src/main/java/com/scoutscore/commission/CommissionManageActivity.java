@@ -24,5 +24,7 @@ public class CommissionManageActivity extends CommissionTabActivity {
         ((TextView) findViewById(R.id.tvHeaderTitle)).setText(R.string.commission_manage_title);
         findViewById(R.id.cardManageCompetitions).setOnClickListener(v ->
                 startActivity(new Intent(this, CommissionCompetitionsActivity.class)));
+        findViewById(R.id.cardManageCatalog).setOnClickListener(v ->
+                startActivity(new Intent(this, CommissionCatalogActivity.class)));
     }
 }

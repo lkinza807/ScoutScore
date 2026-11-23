@@ -363,4 +363,58 @@
     <string name="commission_troops_empty">Aucune troupe.</string>
 
     <string name="troop_form_notice_not_registered">Votre troupe n\'est pas inscrite à cette compétition.</string>
+
+    <!-- ===== T6-B : catalogue et configuration ===== -->
+    <string name="commission_manage_catalog">Catalogue d\'activités</string>
+    <string name="commission_manage_catalog_desc">Créer et modifier les activités, leurs critères et leur barème de notation.</string>
+
+    <string name="commission_catalog_title">Catalogue d\'activités</string>
+    <string name="commission_catalog_new">Nouvelle activité</string>
+    <string name="commission_catalog_empty">Le catalogue est vide. Créez la première activité.</string>
+    <string name="commission_catalog_info_format">%1$s · %2$d critère(s)</string>
+    <string name="catalog_active">Active</string>
+    <string name="catalog_inactive">Inactive</string>
+
+    <string name="commission_activity_form_new">Nouvelle activité</string>
+    <string name="commission_activity_form_edit">Modifier l\'activité</string>
+    <string name="commission_activity_title_hint">Titre de l\'activité</string>
+    <string name="commission_activity_bilingual_hint">Astuce : écrivez le titre en français puis en arabe, séparés par « / ».</string>
+    <string name="commission_activity_description_label">Description</string>
+    <string name="commission_activity_category_label">Catégorie</string>
+    <string name="commission_activity_active_switch">Activité active (disponible pour les compétitions)</string>
+    <string name="commission_activity_criteria_title">Critères d\'évaluation</string>
+    <string name="commission_activity_total_format">Total de l\'activité : %1$s</string>
+    <string name="commission_criterion_name_hint">Nom du critère</string>
+    <string name="commission_criterion_max_hint">Points maximum</string>
+    <string name="commission_criterion_bien_hint">Bien (%)</string>
+    <string name="commission_criterion_moyen_hint">Moyen (%)</string>
+    <string name="commission_criterion_mediocre_hint">Médiocre (%)</string>
+    <string name="commission_criterion_remove">Retirer</string>
+    <string name="commission_criterion_add">Ajouter un critère</string>
+    <string name="commission_activity_snapshot_note">Les modifications ne changent pas les compétitions déjà configurées : elles gardent la copie des règles faite lors de l\'association.</string>
+    <string name="commission_activity_error_category">La catégorie est obligatoire.</string>
+    <string name="commission_activity_error_no_criteria">Ajoutez au moins un critère.</string>
+    <string name="commission_activity_error_criterion">Chaque critère doit avoir un nom et un nombre de points supérieur à 0.</string>
+    <string name="commission_activity_error_scale">Les pourcentages doivent être compris entre 0 et 100, avec Bien ≥ Moyen ≥ Médiocre.</string>
+    <string name="commission_activity_saved">Activité enregistrée.</string>
+
+    <string name="commission_detail_config">Activités de la compétition</string>
+    <string name="commission_config_title">Activités de la compétition</string>
+    <string name="commission_config_add">Ajouter une activité du catalogue</string>
+    <string name="commission_config_empty">Aucune activité dans cette compétition.</string>
+    <string name="commission_config_none_available">Toutes les activités actives du catalogue sont déjà associées.</string>
+    <string name="commission_config_pick_activity">Choisir une activité</string>
+    <string name="commission_config_pick_type">Type de l\'activité</string>
+    <string name="commission_config_make_bonus">Passer en bonus</string>
+    <string name="commission_config_make_mandatory">Passer en obligatoire</string>
+    <string name="commission_config_hide">Masquer aux troupes</string>
+    <string name="commission_config_show">Rendre visible aux troupes</string>
+    <string name="commission_config_remove">Retirer de la compétition</string>
+    <string name="commission_config_confirm_remove_title">Retirer cette activité ?</string>
+    <string name="commission_config_confirm_remove_message">Elle sera supprimée de cette compétition. Le catalogue n\'est pas modifié.</string>
+    <string name="commission_config_toast_added">Activité ajoutée (copie figée des règles).</string>
+    <string name="commission_config_toast_updated">Modification enregistrée.</string>
+    <string name="commission_config_error_submissions">Des troupes ont déjà déposé pour cette activité : impossible de la retirer.</string>
+    <string name="commission_config_error_duplicate">Cette activité est déjà dans la compétition.</string>
+    <string name="commission_config_note_finalized">Édition finalisée : consultation seule.</string>
 </resources>

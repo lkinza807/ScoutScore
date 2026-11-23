@@ -107,6 +107,19 @@ public class CompetitionRepository {
                 DatabaseHelper.TABLE_COMPETITION_TROOPS, "competitionId = ? AND troopId = ?",
                 new String[]{String.valueOf(competitionId), String.valueOf(troopId)}) > 0;
     }
+    // Toutes les activités d'une compétition, visibles ou masquées (vue de la commission)
+    public List<CompetitionActivity> getAllActivities(int competitionId) {
+        List<CompetitionActivity> list = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor c = db.query(DatabaseHelper.TABLE_COMPETITION_ACTIVITIES, null,
+                "competitionId = ?", new String[]{String.valueOf(competitionId)},
+                null, null, "CASE activityType WHEN 'MANDATORY' THEN 0 ELSE 1 END, id")) {
+            while (c.moveToNext()) {
+                list.add(activityFromCursor(c));
+            }
+        }
+        return list;
+    }
     // ---------- Conversion curseur -> objet ----------
 
     private Competition competitionFromCursor(Cursor c) {

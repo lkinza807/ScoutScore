@@ -111,6 +111,14 @@
                 android:text="@string/commission_detail_troops" />
 
             <Button
+                android:id="@+id/btnConfig"
+                style="@style/ScoutButton"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height"
+                android:layout_marginTop="@dimen/spacing_small"
+                android:text="@string/commission_detail_config" />
+
+            <Button
                 android:id="@+id/btnEdit"
                 style="@style/ScoutButton"
                 android:layout_width="match_parent"

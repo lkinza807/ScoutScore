@@ -33,4 +33,30 @@ public final class FormatUtils {
                 ? DateUtils.formatDateTime(context, stored)
                 : DateUtils.formatDate(context, stored);
     }
+    // Lit un nombre saisi par l'utilisateur : "4,5", "4.5" ou "٤٫٥". Retourne NaN si illisible.
+    public static double parseNumber(String text) {
+        if (text == null) {
+            return Double.NaN;
+        }
+        StringBuilder sb = new StringBuilder();
+        for (char ch : text.trim().toCharArray()) {
+            int digit = Character.digit(ch, 10);   // reconnaît aussi les chiffres arabes
+            if (digit >= 0) {
+                sb.append(digit);
+            } else if (ch == ',' || ch == '.' || ch == '\u066B') {
+                sb.append('.');
+            } else {
+                return Double.NaN;
+            }
+        }
+        if (sb.length() == 0) {
+            return Double.NaN;
+        }
+        try {
+            double value = Double.parseDouble(sb.toString());
+            return Double.isInfinite(value) ? Double.NaN : value;
+        } catch (NumberFormatException e) {
+            return Double.NaN;
+        }
+    }
 }

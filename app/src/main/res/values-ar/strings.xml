@@ -358,4 +358,58 @@
     <string name="commission_troops_empty">لا توجد فرق.</string>
 
     <string name="troop_form_notice_not_registered">فرقتكم غير مسجلة في هذه المسابقة.</string>
+
+    <!-- ===== T6-B : catalogue et configuration ===== -->
+    <string name="commission_manage_catalog">كتالوج الأنشطة</string>
+    <string name="commission_manage_catalog_desc">إنشاء الأنشطة وتعديلها مع معاييرها وسلّم التنقيط.</string>
+
+    <string name="commission_catalog_title">كتالوج الأنشطة</string>
+    <string name="commission_catalog_new">نشاط جديد</string>
+    <string name="commission_catalog_empty">الكتالوج فارغ. أنشئ أول نشاط.</string>
+    <string name="commission_catalog_info_format">%1$s · %2$d معيار</string>
+    <string name="catalog_active">نشط</string>
+    <string name="catalog_inactive">غير نشط</string>
+
+    <string name="commission_activity_form_new">نشاط جديد</string>
+    <string name="commission_activity_form_edit">تعديل النشاط</string>
+    <string name="commission_activity_title_hint">عنوان النشاط</string>
+    <string name="commission_activity_bilingual_hint">نصيحة: اكتب العنوان بالفرنسية ثم بالعربية، مع فاصل «/».</string>
+    <string name="commission_activity_description_label">الوصف</string>
+    <string name="commission_activity_category_label">الفئة</string>
+    <string name="commission_activity_active_switch">نشاط نشط (متاح للمسابقات)</string>
+    <string name="commission_activity_criteria_title">معايير التقييم</string>
+    <string name="commission_activity_total_format">مجموع النشاط: %1$s</string>
+    <string name="commission_criterion_name_hint">اسم المعيار</string>
+    <string name="commission_criterion_max_hint">أقصى النقاط</string>
+    <string name="commission_criterion_bien_hint">جيد (%)</string>
+    <string name="commission_criterion_moyen_hint">متوسط (%)</string>
+    <string name="commission_criterion_mediocre_hint">ضعيف (%)</string>
+    <string name="commission_criterion_remove">إزالة</string>
+    <string name="commission_criterion_add">إضافة معيار</string>
+    <string name="commission_activity_snapshot_note">لا تؤثر التعديلات على المسابقات المُعدّة سابقًا: فهي تحتفظ بنسخة القواعد المأخوذة عند الربط.</string>
+    <string name="commission_activity_error_category">الفئة إجبارية.</string>
+    <string name="commission_activity_error_no_criteria">أضف معيارًا واحدًا على الأقل.</string>
+    <string name="commission_activity_error_criterion">يجب أن يكون لكل معيار اسم وعدد نقاط أكبر من 0.</string>
+    <string name="commission_activity_error_scale">يجب أن تكون النسب بين 0 و100، مع جيد ≥ متوسط ≥ ضعيف.</string>
+    <string name="commission_activity_saved">تم حفظ النشاط.</string>
+
+    <string name="commission_detail_config">أنشطة المسابقة</string>
+    <string name="commission_config_title">أنشطة المسابقة</string>
+    <string name="commission_config_add">إضافة نشاط من الكتالوج</string>
+    <string name="commission_config_empty">لا توجد أنشطة في هذه المسابقة.</string>
+    <string name="commission_config_none_available">جميع الأنشطة النشطة في الكتالوج مرتبطة بالفعل.</string>
+    <string name="commission_config_pick_activity">اختر نشاطًا</string>
+    <string name="commission_config_pick_type">نوع النشاط</string>
+    <string name="commission_config_make_bonus">تحويل إلى إضافي</string>
+    <string name="commission_config_make_mandatory">تحويل إلى إجباري</string>
+    <string name="commission_config_hide">إخفاء عن الفرق</string>
+    <string name="commission_config_show">إظهار للفرق</string>
+    <string name="commission_config_remove">إزالة من المسابقة</string>
+    <string name="commission_config_confirm_remove_title">إزالة هذا النشاط؟</string>
+    <string name="commission_config_confirm_remove_message">سيتم حذفه من هذه المسابقة. لا يتغير الكتالوج.</string>
+    <string name="commission_config_toast_added">تمت إضافة النشاط (نسخة ثابتة من القواعد).</string>
+    <string name="commission_config_toast_updated">تم حفظ التعديل.</string>
+    <string name="commission_config_error_submissions">أودعت فرق إنجازات لهذا النشاط بالفعل: لا يمكن إزالته.</string>
+    <string name="commission_config_error_duplicate">هذا النشاط موجود بالفعل في المسابقة.</string>
+    <string name="commission_config_note_finalized">الدورة منتهية: للاطلاع فقط.</string>
 </resources>

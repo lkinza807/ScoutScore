@@ -84,6 +84,18 @@
             android:name=".commission.CommissionTroopsActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".commission.CommissionCatalogActivity"
+            android:exported="false" />
+        <activity
+            android:name=".commission.CommissionActivityFormActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".commission.CommissionConfigActivity"
+            android:exported="false" />
+
         <!-- Ouverture des pièces jointes par une autre application (galerie, lecteur PDF) -->
         <provider
             android:name="androidx.core.content.FileProvider"
