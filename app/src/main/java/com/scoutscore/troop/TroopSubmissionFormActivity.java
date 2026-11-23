@@ -40,6 +40,7 @@ import java.util.Locale;
 
 public class TroopSubmissionFormActivity extends TroopBaseActivity {
 
+    private boolean registered;
     private Competition competition;
     private CompetitionActivity activity;
 
@@ -109,7 +110,9 @@ public class TroopSubmissionFormActivity extends TroopBaseActivity {
             etObjectives.setText(s.getAchievedObjectives());
             reviewComment = s.getReviewComment();
         }
-        editable = (s == null || s.isEditableByTroop()) && competition.isSubmissionsOpen();
+        registered = new CompetitionRepository(this)
+                .isTroopRegistered(competition.getId(), getCurrentTroopId());
+        editable = (s == null || s.isEditableByTroop()) && competition.isSubmissionsOpen() && registered;
         return reviewComment;
     }
 
@@ -151,7 +154,9 @@ public class TroopSubmissionFormActivity extends TroopBaseActivity {
             tvNotice.setVisibility(View.GONE);
         } else {
             int noticeRes;
-            if (Constants.STATUS_VALIDATED.equals(status)) {
+            if (!registered && (status == null || Constants.STATUS_DRAFT.equals(status))) {
+                noticeRes = R.string.troop_form_notice_not_registered;
+            } else if (Constants.STATUS_VALIDATED.equals(status)) {
                 noticeRes = R.string.troop_form_notice_validated;
             } else if (Constants.STATUS_REJECTED.equals(status)) {
                 noticeRes = R.string.troop_form_notice_rejected;

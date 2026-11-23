@@ -93,6 +93,35 @@ public final class DemoDataSeeder {
         insertRegistration(db, competitionId, troop1);
         insertRegistration(db, competitionId, troop2);
         insertRegistration(db, competitionId, troop3);
+        // 7. Une édition passée, finalisée, avec son classement final figé
+        insertPastEdition(db, troop1, troop2, troop3);
+
+    }
+    private static void insertPastEdition(SQLiteDatabase db, long troop1, long troop2, long troop3) {
+        ContentValues v = new ContentValues();
+        v.put("title", "Compétition régionale 2025 / المسابقة الجهوية 2025");
+        v.put("year", 2025);
+        v.put("startDate", "2025-10-01");
+        v.put("endDate", "2025-12-31");
+        v.put("status", Constants.COMPETITION_FINALIZED);
+        v.put("registrationOpen", 0);
+        v.put("submissionsOpen", 0);
+        v.put("rankingPublished", 1);
+        long competitionId = db.insertOrThrow(DatabaseHelper.TABLE_COMPETITIONS, null, v);
+
+        insertFinalRank(db, competitionId, troop2, 78.5, 1);
+        insertFinalRank(db, competitionId, troop3, 64, 2);
+        insertFinalRank(db, competitionId, troop1, 51.5, 3);
+    }
+
+    private static void insertFinalRank(SQLiteDatabase db, long competitionId, long troopId,
+                                        double total, int position) {
+        ContentValues v = new ContentValues();
+        v.put("competitionId", competitionId);
+        v.put("troopId", troopId);
+        v.put("totalScore", total);
+        v.put("rankPosition", position);
+        db.insertOrThrow(DatabaseHelper.TABLE_FINAL_RANKING, null, v);
     }
 
     private static long insertTroop(SQLiteDatabase db, String name, String groupName,

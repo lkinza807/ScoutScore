@@ -292,4 +292,75 @@
     <string name="troop_dashboard_ranking_position">Votre position : %1$d sur %2$d</string>
     <string name="troop_dashboard_ranking_none">Non classée</string>
     <string name="troop_dashboard_ranking_view">Voir le classement complet</string>
+
+    <!-- ===== T6-A : gestion des compétitions ===== -->
+    <string name="nav_manage">Gestion</string>
+    <string name="commission_manage_title">Gestion</string>
+    <string name="commission_manage_competitions">Compétitions</string>
+    <string name="commission_manage_competitions_desc">Créer et configurer les éditions, gérer les troupes participantes, finaliser et publier le classement final.</string>
+
+    <string name="commission_competitions_title">Compétitions</string>
+    <string name="commission_competitions_new">Nouvelle compétition</string>
+    <string name="commission_competitions_empty">Aucune compétition. Créez la première.</string>
+    <string name="commission_competition_dates_format">Du %1$s au %2$s</string>
+    <string name="commission_flag_registration_open">Inscriptions ouvertes</string>
+    <string name="commission_flag_registration_closed">Inscriptions fermées</string>
+    <string name="commission_flag_submissions_open">Dépôts ouverts</string>
+    <string name="commission_flag_submissions_closed">Dépôts fermés</string>
+    <string name="commission_flag_ranking_published">Classement publié</string>
+
+    <string name="commission_competition_form_new">Nouvelle compétition</string>
+    <string name="commission_competition_form_edit">Modifier la compétition</string>
+    <string name="commission_form_title_label">Titre</string>
+    <string name="commission_form_title_hint">Ex. : Compétition régionale 2027</string>
+    <string name="commission_form_year_label">Année</string>
+    <string name="commission_form_start_label">Date de début</string>
+    <string name="commission_form_end_label">Date de fin</string>
+    <string name="commission_form_pick_date">Choisir une date</string>
+    <string name="commission_form_error_title">Le titre est obligatoire.</string>
+    <string name="commission_form_error_year">Année invalide (entre 2000 et 2100).</string>
+    <string name="commission_form_error_start">Choisissez la date de début.</string>
+    <string name="commission_form_error_end">Choisissez la date de fin.</string>
+    <string name="commission_form_error_dates">La date de fin ne peut pas précéder la date de début.</string>
+    <string name="commission_form_saved">Compétition enregistrée.</string>
+
+    <string name="commission_detail_title">Compétition</string>
+    <string name="commission_detail_year_format">Édition %1$d</string>
+    <string name="commission_detail_settings">Paramètres</string>
+    <string name="commission_detail_switch_registration">Inscriptions ouvertes</string>
+    <string name="commission_detail_switch_submissions">Dépôts ouverts</string>
+    <string name="commission_detail_edit">Modifier les informations</string>
+    <string name="commission_detail_troops">Troupes participantes</string>
+    <string name="commission_detail_activate">Activer la compétition</string>
+    <string name="commission_detail_deactivate">Désactiver la compétition</string>
+    <string name="commission_detail_finalize">Finaliser l\'édition</string>
+    <string name="commission_detail_publish">Publier le classement final</string>
+    <string name="commission_detail_finalized_note">Édition finalisée : les inscriptions et les dépôts sont fermés.</string>
+    <string name="commission_detail_published_note">Le classement final est publié et figé.</string>
+    <string name="commission_confirm_finalize_title">Finaliser l\'édition ?</string>
+    <string name="commission_confirm_finalize_message">Les inscriptions et les dépôts seront fermés définitivement. Cette action est irréversible.</string>
+    <string name="commission_confirm_publish_title">Publier le classement final ?</string>
+    <string name="commission_confirm_publish_message">Le classement sera figé et toutes les troupes seront notifiées. Il ne pourra plus changer.</string>
+    <string name="commission_toast_activated">Compétition activée.</string>
+    <string name="commission_toast_deactivated">Compétition désactivée.</string>
+    <string name="commission_toast_finalized">Édition finalisée.</string>
+    <string name="commission_toast_published">Classement final publié.</string>
+    <string name="commission_toast_updated">Paramètre enregistré.</string>
+    <string name="commission_error_other_active">Une autre compétition est déjà active. Désactivez-la d\'abord.</string>
+    <string name="commission_error_no_activities">Ajoutez d\'abord des activités à cette compétition.</string>
+    <string name="commission_error_pending_format">%1$d soumission(s) attendent encore une décision. Traitez-les avant de finaliser.</string>
+    <string name="commission_error_not_finalized">Finalisez d\'abord l\'édition.</string>
+    <string name="commission_error_already_published">Le classement est déjà publié.</string>
+    <string name="commission_error_finalized">Cette édition est finalisée : modification impossible.</string>
+
+    <string name="commission_troops_title">Troupes participantes</string>
+    <string name="commission_troops_registered">Inscrite</string>
+    <string name="commission_troops_not_registered">Non inscrite</string>
+    <string name="commission_troops_register">Inscrire</string>
+    <string name="commission_troops_unregister">Retirer</string>
+    <string name="commission_troops_summary_format">%1$d troupe(s) inscrite(s) sur %2$d</string>
+    <string name="commission_troops_error_submissions">Cette troupe a déjà des soumissions : impossible de la retirer.</string>
+    <string name="commission_troops_empty">Aucune troupe.</string>
+
+    <string name="troop_form_notice_not_registered">Votre troupe n\'est pas inscrite à cette compétition.</string>
 </resources>

@@ -287,4 +287,75 @@
     <string name="troop_dashboard_ranking_position">ترتيبكم: %1$d من %2$d</string>
     <string name="troop_dashboard_ranking_none">غير مرتبة</string>
     <string name="troop_dashboard_ranking_view">عرض الترتيب الكامل</string>
+
+    <!-- ===== T6-A : gestion des compétitions ===== -->
+    <string name="nav_manage">الإدارة</string>
+    <string name="commission_manage_title">الإدارة</string>
+    <string name="commission_manage_competitions">المسابقات</string>
+    <string name="commission_manage_competitions_desc">إنشاء الدورات وإعدادها، وإدارة الفرق المشاركة، وإنهاء الدورة ونشر الترتيب النهائي.</string>
+
+    <string name="commission_competitions_title">المسابقات</string>
+    <string name="commission_competitions_new">مسابقة جديدة</string>
+    <string name="commission_competitions_empty">لا توجد مسابقات. أنشئ الأولى.</string>
+    <string name="commission_competition_dates_format">من %1$s إلى %2$s</string>
+    <string name="commission_flag_registration_open">التسجيلات مفتوحة</string>
+    <string name="commission_flag_registration_closed">التسجيلات مغلقة</string>
+    <string name="commission_flag_submissions_open">الإيداعات مفتوحة</string>
+    <string name="commission_flag_submissions_closed">الإيداعات مغلقة</string>
+    <string name="commission_flag_ranking_published">الترتيب منشور</string>
+
+    <string name="commission_competition_form_new">مسابقة جديدة</string>
+    <string name="commission_competition_form_edit">تعديل المسابقة</string>
+    <string name="commission_form_title_label">العنوان</string>
+    <string name="commission_form_title_hint">مثال: المسابقة الجهوية 2027</string>
+    <string name="commission_form_year_label">السنة</string>
+    <string name="commission_form_start_label">تاريخ البداية</string>
+    <string name="commission_form_end_label">تاريخ النهاية</string>
+    <string name="commission_form_pick_date">اختر تاريخًا</string>
+    <string name="commission_form_error_title">العنوان إجباري.</string>
+    <string name="commission_form_error_year">سنة غير صالحة (بين 2000 و 2100).</string>
+    <string name="commission_form_error_start">اختر تاريخ البداية.</string>
+    <string name="commission_form_error_end">اختر تاريخ النهاية.</string>
+    <string name="commission_form_error_dates">لا يمكن أن يسبق تاريخ النهاية تاريخ البداية.</string>
+    <string name="commission_form_saved">تم حفظ المسابقة.</string>
+
+    <string name="commission_detail_title">المسابقة</string>
+    <string name="commission_detail_year_format">دورة %1$d</string>
+    <string name="commission_detail_settings">الإعدادات</string>
+    <string name="commission_detail_switch_registration">التسجيلات مفتوحة</string>
+    <string name="commission_detail_switch_submissions">الإيداعات مفتوحة</string>
+    <string name="commission_detail_edit">تعديل المعلومات</string>
+    <string name="commission_detail_troops">الفرق المشاركة</string>
+    <string name="commission_detail_activate">تفعيل المسابقة</string>
+    <string name="commission_detail_deactivate">إلغاء تفعيل المسابقة</string>
+    <string name="commission_detail_finalize">إنهاء الدورة</string>
+    <string name="commission_detail_publish">نشر الترتيب النهائي</string>
+    <string name="commission_detail_finalized_note">الدورة منتهية: التسجيلات والإيداعات مغلقة.</string>
+    <string name="commission_detail_published_note">تم نشر الترتيب النهائي وتجميده.</string>
+    <string name="commission_confirm_finalize_title">إنهاء الدورة؟</string>
+    <string name="commission_confirm_finalize_message">سيتم إغلاق التسجيلات والإيداعات نهائيًا. لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="commission_confirm_publish_title">نشر الترتيب النهائي؟</string>
+    <string name="commission_confirm_publish_message">سيتم تجميد الترتيب وإشعار جميع الفرق. لن يمكن تغييره بعد ذلك.</string>
+    <string name="commission_toast_activated">تم تفعيل المسابقة.</string>
+    <string name="commission_toast_deactivated">تم إلغاء تفعيل المسابقة.</string>
+    <string name="commission_toast_finalized">تم إنهاء الدورة.</string>
+    <string name="commission_toast_published">تم نشر الترتيب النهائي.</string>
+    <string name="commission_toast_updated">تم حفظ الإعداد.</string>
+    <string name="commission_error_other_active">توجد مسابقة أخرى نشطة. ألغ تفعيلها أولًا.</string>
+    <string name="commission_error_no_activities">أضف أنشطة إلى هذه المسابقة أولًا.</string>
+    <string name="commission_error_pending_format">لا تزال %1$d إيداعات في انتظار قرار. عالجها قبل الإنهاء.</string>
+    <string name="commission_error_not_finalized">أنهِ الدورة أولًا.</string>
+    <string name="commission_error_already_published">تم نشر الترتيب بالفعل.</string>
+    <string name="commission_error_finalized">الدورة منتهية: لا يمكن التعديل.</string>
+
+    <string name="commission_troops_title">الفرق المشاركة</string>
+    <string name="commission_troops_registered">مسجلة</string>
+    <string name="commission_troops_not_registered">غير مسجلة</string>
+    <string name="commission_troops_register">تسجيل</string>
+    <string name="commission_troops_unregister">سحب</string>
+    <string name="commission_troops_summary_format">%1$d فرق مسجلة من أصل %2$d</string>
+    <string name="commission_troops_error_submissions">لهذه الفرقة إيداعات بالفعل: لا يمكن سحبها.</string>
+    <string name="commission_troops_empty">لا توجد فرق.</string>
+
+    <string name="troop_form_notice_not_registered">فرقتكم غير مسجلة في هذه المسابقة.</string>
 </resources>

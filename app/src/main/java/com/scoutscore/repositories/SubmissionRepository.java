@@ -130,6 +130,12 @@ public class SubmissionRepository {
         v.put("achievedObjectives", s.getAchievedObjectives());
 
         if (s.getId() == 0) {
+            // La troupe doit être inscrite à la compétition
+            if (DatabaseUtils.queryNumEntries(db, DatabaseHelper.TABLE_COMPETITION_TROOPS,
+                    "competitionId = ? AND troopId = ?",
+                    new String[]{String.valueOf(s.getCompetitionId()), String.valueOf(troopId)}) == 0) {
+                return -1;
+            }
             v.put("competitionId", s.getCompetitionId());
             v.put("competitionActivityId", s.getCompetitionActivityId());
             v.put("troopId", troopId);   // toujours celui de la session, jamais celui d'un Intent

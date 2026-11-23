@@ -5,7 +5,10 @@ import android.content.Context;
 import android.graphics.Typeface;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.LinearLayout;
+import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.core.content.ContextCompat;
@@ -19,6 +22,7 @@ import com.scoutscore.repositories.RankingRepository;
 import com.scoutscore.utils.FormatUtils;
 import com.scoutscore.utils.UiHelper;
 
+import java.util.ArrayList;
 import java.util.List;
 
 // Affiche un classement : utilisé par la troupe ET la commission, pour un rendu identique
@@ -59,16 +63,18 @@ public final class RankingListBinder {
         }
     }
 
-    // Remplit tout l'écran de classement (titre, badge, note, liste) pour la compétition active
+    // Remplit tout l'écran de classement : choix de l'édition, titre, badge, note, liste
     public static void bindScreen(Activity activity, int highlightTroopId) {
+        Spinner spEdition = activity.findViewById(R.id.spRankingEdition);
         TextView tvCompetition = activity.findViewById(R.id.tvRankingCompetition);
         TextView tvStatus = activity.findViewById(R.id.tvRankingStatus);
         TextView tvNote = activity.findViewById(R.id.tvRankingNote);
         TextView tvEmpty = activity.findViewById(R.id.tvRankingEmpty);
         LinearLayout llRanking = activity.findViewById(R.id.llRanking);
 
-        Competition competition = new CompetitionRepository(activity).getActiveCompetition();
-        if (competition == null) {
+        List<Competition> editions = new CompetitionRepository(activity).getRankingEditions();
+        if (editions.isEmpty()) {
+            spEdition.setVisibility(View.GONE);
             tvCompetition.setVisibility(View.GONE);
             tvStatus.setVisibility(View.GONE);
             tvNote.setVisibility(View.GONE);
@@ -77,6 +83,39 @@ public final class RankingListBinder {
             tvEmpty.setVisibility(View.VISIBLE);
             return;
         }
+
+        // Liste déroulante des éditions (visible seulement s'il y en a plusieurs)
+        List<String> labels = new ArrayList<>();
+        for (Competition e : editions) {
+            labels.add(e.getTitle());
+        }
+        ArrayAdapter<String> adapter =
+                new ArrayAdapter<>(activity, android.R.layout.simple_spinner_item, labels);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spEdition.setOnItemSelectedListener(null);
+        spEdition.setAdapter(adapter);
+        spEdition.setSelection(0, false);
+        spEdition.setVisibility(editions.size() > 1 ? View.VISIBLE : View.GONE);
+        spEdition.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                showEdition(activity, editions.get(position), highlightTroopId);
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+            }
+        });
+
+        showEdition(activity, editions.get(0), highlightTroopId);
+    }
+
+    private static void showEdition(Activity activity, Competition competition, int highlightTroopId) {
+        TextView tvCompetition = activity.findViewById(R.id.tvRankingCompetition);
+        TextView tvStatus = activity.findViewById(R.id.tvRankingStatus);
+        TextView tvNote = activity.findViewById(R.id.tvRankingNote);
+        TextView tvEmpty = activity.findViewById(R.id.tvRankingEmpty);
+        LinearLayout llRanking = activity.findViewById(R.id.llRanking);
 
         RankingRepository repository = new RankingRepository(activity);
         boolean published = repository.isPublished(competition.getId());

@@ -67,6 +67,23 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <activity
+            android:name=".commission.CommissionManageActivity"
+            android:exported="false" />
+        <activity
+            android:name=".commission.CommissionCompetitionsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".commission.CommissionCompetitionFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".commission.CommissionCompetitionDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".commission.CommissionTroopsActivity"
+            android:exported="false" />
+
         <!-- Ouverture des pièces jointes par une autre application (galerie, lecteur PDF) -->
         <provider
             android:name="androidx.core.content.FileProvider"

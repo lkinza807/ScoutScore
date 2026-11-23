@@ -3,6 +3,7 @@ package com.scoutscore.repositories;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+import android.database.DatabaseUtils;
 
 import com.scoutscore.database.DatabaseHelper;
 import com.scoutscore.models.Competition;
@@ -74,7 +75,38 @@ public class CompetitionRepository {
         }
         return list;
     }
+    // Toutes les compétitions, les plus récentes d'abord
+    public List<Competition> getAll() {
+        List<Competition> list = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor c = db.query(DatabaseHelper.TABLE_COMPETITIONS, null, null, null,
+                null, null, "year DESC, id DESC")) {
+            while (c.moveToNext()) {
+                list.add(competitionFromCursor(c));
+            }
+        }
+        return list;
+    }
 
+    // Éditions dont on peut consulter le classement : l'active, puis celles au classement publié
+    public List<Competition> getRankingEditions() {
+        List<Competition> list = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor c = db.query(DatabaseHelper.TABLE_COMPETITIONS, null,
+                "status = ? OR rankingPublished = 1", new String[]{Constants.COMPETITION_ACTIVE},
+                null, null, "CASE status WHEN 'ACTIVE' THEN 0 ELSE 1 END, year DESC, id DESC")) {
+            while (c.moveToNext()) {
+                list.add(competitionFromCursor(c));
+            }
+        }
+        return list;
+    }
+
+    public boolean isTroopRegistered(int competitionId, int troopId) {
+        return DatabaseUtils.queryNumEntries(dbHelper.getReadableDatabase(),
+                DatabaseHelper.TABLE_COMPETITION_TROOPS, "competitionId = ? AND troopId = ?",
+                new String[]{String.valueOf(competitionId), String.valueOf(troopId)}) > 0;
+    }
     // ---------- Conversion curseur -> objet ----------
 
     private Competition competitionFromCursor(Cursor c) {

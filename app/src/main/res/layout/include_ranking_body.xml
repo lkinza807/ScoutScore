@@ -11,6 +11,12 @@
         android:orientation="vertical"
         android:padding="@dimen/spacing_medium">
 
+        <Spinner
+            android:id="@+id/spRankingEdition"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:visibility="gone" />
+
         <TextView
             android:id="@+id/tvRankingCompetition"
             style="@style/ScoutText.Subtitle"

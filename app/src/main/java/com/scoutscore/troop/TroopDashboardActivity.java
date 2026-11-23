@@ -177,6 +177,11 @@ public class TroopDashboardActivity extends TroopTabActivity {
             ((TextView) row.findViewById(R.id.tvNotifDate))
                     .setText(FormatUtils.dateOrDateTime(this, n.getCreatedAt()));
             llNotifications.addView(row);
+            // Le classement final publié s'ouvre d'un appui sur sa notification
+            if (Constants.NOTIF_RANKING_PUBLISHED.equals(n.getType())) {
+                row.setOnClickListener(v ->
+                        startActivity(new Intent(this, TroopRankingActivity.class)));
+            }
         }
     }
 }
