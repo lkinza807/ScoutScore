@@ -10,6 +10,7 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.content.pm.ApplicationInfo;
 
 import androidx.core.content.ContextCompat;
 
@@ -38,6 +39,9 @@ public class LoginActivity extends BaseActivity {
         }
 
         setContentView(R.layout.activity_login);
+        // Les comptes de démonstration ne s'affichent que dans une version de développement
+        boolean debuggable = (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        findViewById(R.id.llDemoAccounts).setVisibility(debuggable ? View.VISIBLE : View.GONE);
 
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);

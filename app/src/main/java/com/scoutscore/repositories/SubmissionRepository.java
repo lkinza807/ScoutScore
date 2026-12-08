@@ -136,6 +136,10 @@ public class SubmissionRepository {
                     new String[]{String.valueOf(s.getCompetitionId()), String.valueOf(troopId)}) == 0) {
                 return -1;
             }
+            // Les dépôts doivent être ouverts (compétition active, dépôts ouverts)
+            if (!isOpenForSubmissions(db, s.getCompetitionId())) {
+                return -1;
+            }
             v.put("competitionId", s.getCompetitionId());
             v.put("competitionActivityId", s.getCompetitionActivityId());
             v.put("troopId", troopId);   // toujours celui de la session, jamais celui d'un Intent
@@ -145,7 +149,8 @@ public class SubmissionRepository {
 
         // Mise à jour : seulement pour sa propre soumission, et si elle est modifiable
         int rows = db.update(DatabaseHelper.TABLE_SUBMISSIONS, v,
-                "id = ? AND troopId = ? AND status IN (?, ?)",
+                "id = ? AND troopId = ? AND status IN (?, ?) AND competitionId IN "
+                        + "(SELECT id FROM COMPETITIONS WHERE submissionsOpen = 1 AND status = 'ACTIVE')",
                 new String[]{String.valueOf(s.getId()), String.valueOf(troopId),
                         Constants.STATUS_DRAFT, Constants.STATUS_REVISION_REQUESTED});
         return rows > 0 ? s.getId() : -1;
@@ -155,7 +160,8 @@ public class SubmissionRepository {
     public boolean submit(int submissionId, int troopId) {
         Submission current = findForTroop(submissionId, troopId);
         if (current == null
-                || !SubmissionStatusRules.canTransition(current.getStatus(), Constants.STATUS_SUBMITTED)) {
+                || !SubmissionStatusRules.canTransition(current.getStatus(), Constants.STATUS_SUBMITTED)
+                || !isOpenForSubmissions(dbHelper.getReadableDatabase(), current.getCompetitionId())) {
             return false;
         }
 
@@ -193,7 +199,12 @@ public class SubmissionRepository {
             return c.moveToFirst() ? fromCursor(c) : null;
         }
     }
-
+    // Les dépôts sont-ils ouverts pour cette compétition ?
+    private boolean isOpenForSubmissions(SQLiteDatabase db, int competitionId) {
+        return DatabaseUtils.queryNumEntries(db, DatabaseHelper.TABLE_COMPETITIONS,
+                "id = ? AND submissionsOpen = 1 AND status = ?",
+                new String[]{String.valueOf(competitionId), Constants.COMPETITION_ACTIVE}) > 0;
+    }
     private Submission fromCursor(Cursor c) {
         Submission s = new Submission();
         s.setId(c.getInt(c.getColumnIndexOrThrow("id")));

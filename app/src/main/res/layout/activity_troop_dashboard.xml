@@ -98,6 +98,10 @@
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
+                    <!-- ======================================================= -->
+                    <!-- ANCIEN CODE COMMENTÉ (Causait le bug d'affichage)       -->
+                    <!-- ======================================================= -->
+                    <!--
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -135,12 +139,71 @@
                                     android:text="@string/troop_dashboard_ranking_view" />
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
+
                         <com.google.android.material.card.MaterialCardView
                             style="@style/ScoutCard"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="@dimen/spacing_small"
                             android:layout_weight="1">
+                            ... (et les 2 autres cartes) ...
+                        </com.google.android.material.card.MaterialCardView>
+                    </LinearLayout>
+                    -->
+
+                    <!-- ======================================================= -->
+                    <!-- NOUVEAU CODE CORRIGÉ (3 cartes côte à côte)             -->
+                    <!-- ======================================================= -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_small"
+                        android:orientation="horizontal">
+
+                        <!-- CARTE 1 : RANKING -->
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardRanking"
+                            style="@style/ScoutCard"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="@dimen/spacing_small"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?attr/selectableItemBackground"
+                            android:visibility="gone">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="@dimen/spacing_medium">
+
+                                <TextView
+                                    android:id="@+id/tvRankPosition"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:textColor="@color/scout_red"
+                                    android:textSize="20sp"
+                                    android:textStyle="bold"
+                                    android:maxLines="1"
+                                    android:ellipsize="end" />
+
+                                <TextView
+                                    style="@style/ScoutText.Caption"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/troop_dashboard_ranking_view" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <!-- CARTE 2 : DONE -->
+                        <com.google.android.material.card.MaterialCardView
+                            style="@style/ScoutCard"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="@dimen/spacing_small">
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -164,11 +227,11 @@
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
 
+                        <!-- CARTE 3 : PENDING -->
                         <com.google.android.material.card.MaterialCardView
                             style="@style/ScoutCard"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="@dimen/spacing_small"
                             android:layout_weight="1">
 
                             <LinearLayout
@@ -192,7 +255,11 @@
                                     android:text="@string/troop_dashboard_pending" />
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
+
                     </LinearLayout>
+                    <!-- ======================================================= -->
+                    <!-- FIN DU NOUVEAU CODE                                     -->
+                    <!-- ======================================================= -->
 
                     <TextView
                         style="@style/ScoutText.Subtitle"

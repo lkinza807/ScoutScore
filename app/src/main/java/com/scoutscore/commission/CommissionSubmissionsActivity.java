@@ -29,6 +29,7 @@ import java.util.List;
 
 public class CommissionSubmissionsActivity extends CommissionTabActivity {
 
+    private Spinner spEdition;
     private Spinner spStatus;
     private Spinner spTroop;
     private Spinner spType;
@@ -37,7 +38,8 @@ public class CommissionSubmissionsActivity extends CommissionTabActivity {
     private LinearLayout llList;
     private TextView tvEmpty;
 
-    private Competition competition;
+    private List<Competition> competitions = new ArrayList<>();
+    private Competition competition;          // édition affichée
     private boolean filtersReady = false;
 
     // Valeur associée à chaque ligne des listes déroulantes (null ou 0 = "tous")
@@ -45,6 +47,13 @@ public class CommissionSubmissionsActivity extends CommissionTabActivity {
     private final List<Integer> troopIds = new ArrayList<>();
     private final List<String> typeCodes = new ArrayList<>();
     private final List<Integer> activityIds = new ArrayList<>();
+
+    // Écouteur de liste déroulante sans la méthode inutile
+    private abstract static class SelectionListener implements AdapterView.OnItemSelectedListener {
+        @Override
+        public void onNothingSelected(AdapterView<?> parent) {
+        }
+    }
 
     @Override
     protected int getLayoutResId() {
@@ -59,6 +68,7 @@ public class CommissionSubmissionsActivity extends CommissionTabActivity {
     @Override
     protected void onTabCreated(Bundle savedInstanceState) {
         ((TextView) findViewById(R.id.tvHeaderTitle)).setText(R.string.commission_submissions_title);
+        spEdition = findViewById(R.id.spEdition);
         spStatus = findViewById(R.id.spStatus);
         spTroop = findViewById(R.id.spTroop);
         spType = findViewById(R.id.spType);
@@ -67,14 +77,62 @@ public class CommissionSubmissionsActivity extends CommissionTabActivity {
         llList = findViewById(R.id.llList);
         tvEmpty = findViewById(R.id.tvEmpty);
 
-        competition = new CompetitionRepository(this).getActiveCompetition();
-        if (competition == null) {
+        competitions = new CompetitionRepository(this).getAll();
+        if (competitions.isEmpty()) {
             cardFilters.setVisibility(View.GONE);
             tvEmpty.setText(R.string.commission_submissions_no_competition);
             tvEmpty.setVisibility(View.VISIBLE);
             return;
         }
-        setupFilters();
+
+        // Édition affichée au départ : la compétition active, sinon la plus récente
+        int selected = 0;
+        for (int i = 0; i < competitions.size(); i++) {
+            if (competitions.get(i).isActive()) {
+                selected = i;
+                break;
+            }
+        }
+        competition = competitions.get(selected);
+
+        List<String> editionLabels = new ArrayList<>();
+        for (Competition c : competitions) {
+            editionLabels.add(c.getTitle());
+        }
+        spEdition.setAdapter(spinnerAdapter(editionLabels));
+        spEdition.setSelection(selected, false);
+
+        setupStaticFilters();
+        rebuildActivityFilter();
+
+        SelectionListener reload = new SelectionListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                if (filtersReady) {
+                    loadList();
+                }
+            }
+        };
+        spStatus.setOnItemSelectedListener(reload);
+        spTroop.setOnItemSelectedListener(reload);
+        spType.setOnItemSelectedListener(reload);
+        spActivity.setOnItemSelectedListener(reload);
+
+        // Changer d'édition reconstruit la liste des activités puis recharge
+        spEdition.setOnItemSelectedListener(new SelectionListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                if (!filtersReady || competitions.get(position).getId() == competition.getId()) {
+                    return;
+                }
+                competition = competitions.get(position);
+                rebuildActivityFilter();
+                loadList();
+            }
+        });
+
+        filtersReady = true;
+        loadList();
     }
 
     @Override
@@ -84,8 +142,8 @@ public class CommissionSubmissionsActivity extends CommissionTabActivity {
         }
     }
 
-    private void setupFilters() {
-        // Statuts
+    // Filtres qui ne dépendent pas de l'édition : statut, troupe, type
+    private void setupStaticFilters() {
         List<String> labels = new ArrayList<>();
         statusCodes.add(null);
         labels.add(getString(R.string.filter_all_statuses));
@@ -97,7 +155,6 @@ public class CommissionSubmissionsActivity extends CommissionTabActivity {
         }
         spStatus.setAdapter(spinnerAdapter(labels));
 
-        // Troupes
         labels = new ArrayList<>();
         troopIds.add(0);
         labels.add(getString(R.string.filter_all_troops));
@@ -107,7 +164,6 @@ public class CommissionSubmissionsActivity extends CommissionTabActivity {
         }
         spTroop.setAdapter(spinnerAdapter(labels));
 
-        // Types
         labels = new ArrayList<>();
         typeCodes.add(null);
         labels.add(getString(R.string.filter_all_types));
@@ -116,37 +172,25 @@ public class CommissionSubmissionsActivity extends CommissionTabActivity {
         typeCodes.add(Constants.ACTIVITY_BONUS);
         labels.add(LabelHelper.activityType(this, Constants.ACTIVITY_BONUS));
         spType.setAdapter(spinnerAdapter(labels));
+    }
 
-        // Activités de la compétition
-        labels = new ArrayList<>();
+    // Les activités proposées dépendent de l'édition choisie
+    private void rebuildActivityFilter() {
+        boolean previous = filtersReady;
+        filtersReady = false;   // évite des rechargements pendant la reconstruction
+
+        activityIds.clear();
+        List<String> labels = new ArrayList<>();
         activityIds.add(0);
         labels.add(getString(R.string.filter_all_activities));
-        for (CompetitionActivity a : new CompetitionRepository(this).getVisibleActivities(competition.getId())) {
+        for (CompetitionActivity a : new CompetitionRepository(this).getAllActivities(competition.getId())) {
             activityIds.add(a.getId());
             labels.add(a.getTitleSnapshot());
         }
         spActivity.setAdapter(spinnerAdapter(labels));
+        spActivity.setSelection(0, false);
 
-        // Chaque changement de filtre recharge la liste
-        AdapterView.OnItemSelectedListener listener = new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                if (filtersReady) {
-                    loadList();
-                }
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) {
-            }
-        };
-        spStatus.setOnItemSelectedListener(listener);
-        spTroop.setOnItemSelectedListener(listener);
-        spType.setOnItemSelectedListener(listener);
-        spActivity.setOnItemSelectedListener(listener);
-
-        filtersReady = true;
-        loadList();
+        filtersReady = previous;
     }
 
     private ArrayAdapter<String> spinnerAdapter(List<String> labels) {

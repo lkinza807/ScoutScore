@@ -19,12 +19,12 @@ public final class DemoDataSeeder {
 
     public static void seed(SQLiteDatabase db) {
         // 1. Troupes
-        long troop1 = insertTroop(db, "Troupe Ibn Khaldoun", "Groupe Sfax Centre",
-                "Ahmed Ben Salah", "+216 20 000 001");
-        long troop2 = insertTroop(db, "Troupe Les Aigles", "Groupe Bizerte",
+        long troop1 = insertTroop(db, "Troupe Fatma Zahra", "Groupe Sfax Centre",
+                "Mariem Ben Mefteh", "+216 20 000 001");
+        long troop2 = insertTroop(db, "Troupe Alissa ", "Groupe Bizerte",
                 "Salma Trabelsi", "+216 20 000 002");
         long troop3 = insertTroop(db, "Troupe Carthage", "Groupe Tunis Nord",
-                "Karim Jebali", "+216 20 000 003");
+                "Fedia Jebali", "+216 20 000 003");
 
         // 2. Comptes : un pour la commission, un par troupe
         insertUser(db, "commission@scoutscore.tn", PASSWORD_COMMISSION, Constants.ROLE_COMMISSION, null);

@@ -2,7 +2,6 @@
 <resources>
 
     <!-- Couleurs de base -->
-    <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
     <!-- Palette principale : rouge scout tunisien -->
@@ -11,13 +10,8 @@
     <color name="scout_pink_light">#FCEBED</color>
 
     <!-- Alias de compatibilité : anciens noms conservés, valeurs rouges -->
-    <color name="scout_green">@color/scout_red</color>
-    <color name="scout_green_dark">@color/scout_red_dark</color>
-    <color name="scout_green_light">@color/scout_pink_light</color>
 
     <!-- Couleurs complémentaires (inchangées) -->
-    <color name="scout_yellow">#F9A825</color>
-    <color name="scout_yellow_light">#FFF3D6</color>
     <color name="scout_brown">#6D4C41</color>
 
     <!-- Fonds et surfaces -->
